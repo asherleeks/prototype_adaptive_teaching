@@ -117,7 +117,8 @@ details p,details li{font-size:14.5px}
 </style>
   <aside class="card" aria-label="Evidence board">
     <h2>Evidence board</h2>
-    <p class="sub">How likely each misunderstanding is, given your answers so far. Every new question is picked to settle the most uncertain ones.</p>
+    <p class="demo"><b>Shown for the demonstration only.</b> Students will not see this board while they answer; they see only the report at the end. It is here so reviewers can watch how the tool works.</p>
+    <p class="sub">How likely each misunderstanding is, given the answers so far. An idea appears only once the answers point to it; the rest stay in the list below. Every new question is picked to settle the most uncertain ones.</p>
     <div class="bars" id="bars"></div>
     <div class="legend"><span style="--c:var(--leaf)">unlikely</span><span style="--c:var(--hon)">uncertain</span><span style="--c:var(--bad)">likely</span></div>
     <details>
@@ -207,6 +208,15 @@ footer{color:var(--mute);font-size:13px;padding-top:0}
 :root[data-design=b] .simbar{background:#fff;border-color:#002145}
 :root[data-design=b] .track{height:8px;background:#ebe6d8}
 
+.demo{font-size:14px;color:var(--mute);border-left:2px solid #3D1A63;padding:2px 0 2px 10px;margin:6px 0 10px}
+.demo b{color:#3D1A63;font-weight:400;font-style:italic;font-family:Caladea,Cambria,serif}
+.solidlist{margin:6px 0 12px}.solidlist summary{font-family:Caladea,Cambria,serif;font-size:17px;color:#0B2545;cursor:pointer}
+#bars .none{font-size:14.5px;color:var(--mute);font-style:italic}
+#bars details.others{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#bars details.others summary{font-size:14.5px;color:#2F6690;cursor:pointer}
+#bars details.others ul{list-style:none;margin:8px 0 0;padding:0}
+#bars details.others li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dotted var(--line)}
+#bars details.others li em{color:var(--mute);font-style:normal;white-space:nowrap}
 /* C. Lecture slides (course design P2): Cambria/Calibri equivalents, deep ocean + vermilion, thin rules, serif italic labels */
 :root[data-design=c]{--bg:#ffffff;--ink:#1E2A36;--mute:#5E6B78;--line:#C9D3DC;--card:#ffffff;--hon:#2F6690;--honbg:#eef3f7;--ok:#2F6690;--bad:#B84A00;--leaf:#AEBBC7}
 :root[data-design=c] body{font:17.5px/1.55 Carlito,Calibri,"Segoe UI",sans-serif}
@@ -385,10 +395,18 @@ function nextItem(){
 }
 
 function bars(){
-  $('bars').innerHTML = KEYS.map(m=>{const p=S.p[m], c=p>.7?'red':p>.35?'hot':'';
+  const row=m=>{const p=S.p[m], c=p>.7?'red':p>.35?'hot':'';
     const pc=Math.min(97,Math.max(3,Math.round(p*100)));
     const e = S.n[m]? `${pc}% · ${S.n[m]} question${S.n[m]>1?'s':''}` : 'not yet probed';
-    return `<div class="bar"><label><span>${esc(MC[m].name)}</span><em>${e}</em></label><div class="track"><i class="${c}" style="width:${Math.max(3,p*100)}%"></i></div></div>`;}).join('');
+    return `<div class="bar"><label><span>${esc(MC[m].name)}</span><em>${e}</em></label><div class="track"><i class="${c}" style="width:${Math.max(3,p*100)}%"></i></div></div>`;};
+  const emerging=KEYS.filter(m=>S.n[m]&&S.p[m]>=.35).sort((a,b)=>S.p[b]-S.p[a]);
+  const rest=KEYS.filter(m=>!emerging.includes(m)).sort((a,b)=>(S.n[b]?1:0)-(S.n[a]?1:0)||S.p[b]-S.p[a]);
+  const wasOpen=!!document.querySelector('#bars details[open]');
+  const lab=m=>!S.n[m]?'not yet probed':(S.n[m]>=2&&S.p[m]<.1)?'ruled out':'unlikely so far';
+  $('bars').innerHTML = (emerging.length? emerging.map(row).join('')
+      : '<p class="none">No misunderstanding indicated yet. Ideas appear here as your answers point to them.</p>')
+    + (rest.length? `<details class="others"${wasOpen?' open':''}><summary>Other ideas being checked (${rest.length})</summary>
+       <ul>${rest.map(m=>`<li><span>${esc(MC[m].name)}</span><em>${lab(m)}${S.n[m]?` · ${S.n[m]} question${S.n[m]>1?'s':''}`:''}</em></li>`).join('')}</ul></details>`:'');
 }
 
 function ask(){
@@ -441,7 +459,7 @@ function report(){
    ${check.map(m=>card(m,'t-check','worth checking')).join('')}
    ${facts.length?`<div class="mc"><h3>Facts to recheck <span class="tag t-check">${facts.length}</span></h3><p class="ev">Recall, not misunderstanding</p><p>${facts.map(q=>esc(q.stem)).join('<br>')}</p><div class="how"><b>How to revise it.</b> Retrieval practice: make these into flashcards and test yourself on them over several days, rather than rereading.</div></div>`:''}
    ${stray.length?`<p class="note">${stray.length} other wrong answer${stray.length>1?'s':''} did not match a known pattern: worth a look in the lecture notes.</p>`:''}
-   ${ok.length?`<h3 style="font-size:17px;margin-top:6px">Looks solid</h3><div class="solid">${ok.map(m=>`<span class="tag t-ok">${esc(MC[m].name)}</span>`).join('')}</div>`:''}
+   ${ok.length?`<details class="solidlist"><summary>Ideas you handled well (${ok.length})</summary><div class="solid">${ok.map(m=>`<span class="tag t-ok">${esc(MC[m].name)}</span>`).join('')}</div></details>`:''}
    ${thin.length?`<p class="note">Not enough evidence yet on: ${thin.map(m=>esc(MC[m].name)).join(', ')}.</p>`:''}
    <div class="row">
      ${target.length?`<button class="go" id="tail">Practise my sticking points</button>`:''}
