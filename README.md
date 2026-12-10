@@ -1,0 +1,27 @@
+# Prototype: adaptive diagnostic practice for an evolution course
+
+A single-page, browser-only prototype of adaptive practice that diagnoses misconceptions. It was built for a third-year undergraduate evolution course at the University of British Columbia.
+
+**Try it:** open `index.html` in a browser. With GitHub Pages enabled, it is also at https://asherleeks.github.io/prototype_adaptive_teaching/.
+
+## What it does
+- **Adaptive questioning.** Students answer multiple-choice questions on social evolution (*Why be altruistic?*, *Why cooperate?*, *Why be partners?*). Every wrong option is tagged with a specific misconception, such as "for the good of the group" or treating relatedness as the share of the genome.
+- **Bayesian updating.** After each answer, the page updates the probability that the student holds each misconception, and shows it live on an "evidence board".
+- **Question choice.** The first eight questions sample every misconception. After that, each question is the unseen one that is most informative about the misconceptions the page is least sure of. The session stops when the evidence is clear, usually after 12–16 questions.
+- **Report.** The report lists likely misconceptions, with the evidence for each, the lecture to revisit, and a revision method matched to the kind of error:
+  - a deep intuition: confront it with a prediction that fails;
+  - two concepts confused: contrasting cases;
+  - a missed reasoning step: faded worked examples;
+  - a forgotten fact: spaced retrieval practice.
+- **Tailored practice.** "Practise my sticking points" builds a follow-up set aimed at the flagged misconceptions.
+- **Answer first.** An optional mode asks students to answer in their own words before the options appear.
+- **Demonstration mode.** For reviewers, three simulated students can be watched, with pause, step and speed controls.
+
+## Privacy
+Everything runs in the browser. Nothing a student types or chooses is sent anywhere or stored.
+
+## Status
+This is a prototype for a teaching-development proposal (2026–27). It has 24 questions on three lectures, adapted from the course's practice materials. The misconception tags, feedback and revision advice are drafts and have not yet been validated with students.
+
+## Author
+Asher Leeks, Department of Zoology, University of British Columbia. Drafted with Claude (Anthropic).

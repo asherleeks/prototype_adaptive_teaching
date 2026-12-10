@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticking points: social evolution</title>
+<meta name="claude:search" content="An adaptive diagnostic practice quiz on social evolution (kin selection, cooperation, mutualism) for a university evolution course. A student answers questions chosen one at a time from their earlier answers, and receives a report of likely misconceptions, lectures to revisit and revision methods, plus tailored follow-up practice. Includes simulated students for demonstration and runs entirely in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging tutor; precise, never cute.
+   IDEA: a field notebook in which the tool records evidence about each idea, like tallying observations.
+   PICTURE: the live 'evidence board': one bar per misconception filling as answers come in, beside the question.
+   COLOUR and TYPE: white ground, deep forest ink, honey-bee amber accent; Sora headings, Atkinson Hyperlegible body.
+   LAYOUT: question card left, evidence board right; stacked on phones; report replaces the card at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14241c,#e7efe9);--mute:light-dark(#53665b,#9fb3a7);--line:light-dark(#d9e3dc,#2a3a31);--card:light-dark(#f4f8f5,#16241d);--hon:light-dark(#d98e04,#f2b33d);--honbg:light-dark(#fff3d6,#3a2c0c);--ok:light-dark(#1d7a4c,#5fcf95);--bad:light-dark(#b3402a,#ff8a72);--leaf:light-dark(#2f5d46,#8fd1ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--hon);outline-offset:2px}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between;padding-bottom:10px}
+header h1{font-size:clamp(26px,3.4vw,38px)}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo span{font-size:14px;color:var(--mute)}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;font-size:14px}
+.chip:hover{border-color:var(--hon)}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<header class="band">
+  <div>
+    <h1>Find your sticking points: social evolution</h1>
+    <p>Answer a few questions. Each one is chosen from your earlier answers, so the practice homes in on the ideas you're least sure of. At the end you get a report of likely misunderstandings, what to revisit and how to revise it.</p>
+  </div>
+  <div class="demo" aria-label="Demonstrations">
+    <span>For reviewers: watch a simulated student</span>
+    <button class="chip" data-persona="group">"For the good of the group"</button>
+    <button class="chip" data-persona="kin">Mixes up kin selection and reciprocity</button>
+    <button class="chip" data-persona="facts">Strong, but shaky on facts</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start;padding-top:8px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.lec{background:var(--honbg);color:var(--ink);border-radius:999px;padding:2px 10px}
+.stem{font-size:19px;line-height:1.45;margin:0 0 16px}
+.first{display:grid;gap:8px;margin-bottom:14px}
+textarea{font:inherit;font-size:16px;width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.opts{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.opt{width:100%;text-align:left;display:grid;grid-template-columns:2em minmax(0,1fr);gap:6px;align-items:start;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);padding:10px 14px;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt b{font-family:Sora,sans-serif}
+.opt.right{border-color:var(--ok);background:light-dark(#e9f7ef,#13301f)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fdeeea,#3a1a14)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--leaf)}
+.fb.miss{border-left-color:var(--bad)}
+.fb p{margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.go{background:var(--leaf);color:var(--bg);border:0;padding:8px 20px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 16px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.toggle input{width:20px;height:20px;accent-color:var(--hon)}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;background:var(--hon);width:0;transition:width .4s}
+</style>
+<style>
+.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--honbg);border:1px solid var(--hon);border-radius:14px;padding:10px 16px;margin:0 max(4vw,16px) 0;max-width:1240px}
+@media(min-width:1320px){.simbar{margin:0 auto}}
+.simbar[hidden]{display:none}
+.simbar .who{font-weight:700}
+.simbar .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.simbar button{background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:6px 14px;font-size:15px}
+.simbar button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+</style>
+<div class="simbar" id="simbar" hidden role="region" aria-label="Simulation controls">
+  <span><span class="who" id="simwho"></span> <span class="note" id="simstat"></span></span>
+  <span class="ctl">
+    <button id="simpause">Pause</button>
+    <button id="simstep" disabled>Next step</button>
+    <span class="note">Speed</span>
+    <button data-speed="1.8">Slow</button><button data-speed="1" aria-pressed="true">Normal</button><button data-speed="0.4">Fast</button>
+    <button id="simstop">Stop</button>
+  </span>
+</div>
+<main class="band">
+  <section class="card" id="stage" aria-live="polite"></section>
+
+<style>
+aside h2{font-size:20px;margin-bottom:4px}
+aside .sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+.bars{display:grid;gap:12px}
+.bar label{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.bar label em{font-style:normal;color:var(--mute);white-space:nowrap}
+.track{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden;margin-top:4px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--leaf);transition:width .5s,background .5s}
+.track i.hot{background:var(--hon)}
+.track i.red{background:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p,details li{font-size:14.5px}
+</style>
+  <aside class="card" aria-label="Evidence board">
+    <h2>Evidence board</h2>
+    <p class="sub">How likely each misunderstanding is, given your answers so far. Every new question is picked to settle the most uncertain ones.</p>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span style="--c:var(--leaf)">unlikely</span><span style="--c:var(--hon)">uncertain</span><span style="--c:var(--bad)">likely</span></div>
+    <details>
+      <summary>How this works</summary>
+      <ul>
+        <li>Every wrong option is written to stand for one specific misunderstanding, e.g. treating relatedness as the share of the genome two relatives have in common.</li>
+        <li>After each answer, the tool updates the probability that you hold each misunderstanding (Bayes' rule). Choosing an option tied to it raises the probability; avoiding it lowers it.</li>
+        <li>The first eight questions sample every idea. After that, each question is the unseen one that tells the tool most about the ideas it is least sure of, so practice "grows" towards your weakest areas.</li>
+        <li>The report matches the kind of error to a revision method. A forgotten fact calls for spaced retrieval practice; two concepts confused call for side-by-side comparison; a deep intuition (like "good of the species") calls for directly confronting it with a prediction that fails.</li>
+        <li>Everything runs in this browser. Nothing you type or choose is sent or stored.</li>
+      </ul>
+      <p class="note">Prototype: 24 questions on three lectures of a third-year evolution course (Why be altruistic?, Why cooperate?, Why be partners?), adapted from the course's practice materials. Misconception tags, feedback and revision advice were drafted for demonstration and have not yet been validated with students.</p>
+    </details>
+  </aside>
+</main>
+
+<style>
+footer{color:var(--mute);font-size:13px;padding-top:0}
+.report h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.report .lead{color:var(--mute);margin:0 0 18px}
+.mc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--bg)}
+.mc h3{font-size:18px;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-family:"Atkinson Hyperlegible",sans-serif;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.t-likely{background:light-dark(#fdeeea,#3a1a14);color:var(--bad)}
+.t-check{background:var(--honbg);color:var(--hon)}
+.t-ok{background:light-dark(#e9f7ef,#13301f);color:var(--ok)}
+.mc p{margin:6px 0}
+.mc .how{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px}
+.mc .ev{font-size:14px;color:var(--mute)}
+.solid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+</style>
+<footer class="band">Built as a prototype for a teaching-development proposal. Questions and diagnostic tags are illustrative and are not marked or recorded.</footer>
+
+<script>
+{
+const MC = {
+  GS:{name:'"For the good of the group"',lec:'Why be altruistic?',kind:'intuition',
+      what:'Explaining a behaviour by its benefit to the group or species. Selection favours an allele by its effect on copies of itself: helping spreads when its cost to the helper is outweighed by benefits to others carrying copies (rB > C), not because the group or species does better.',
+      how:'Confront the intuition with a prediction. For one case (e.g. alarm calls), write what "good of the group" predicts and what kin selection predicts (who calls when relatives are, or aren\'t, nearby?), then check which the data support.'},
+  RF:{name:'Relatedness as "share of the genome"',lec:'Why be altruistic?',kind:'confusion',
+      what:'r is not the fraction of DNA two individuals share (any two people share over 99%). It measures how much more likely they are than random members of the population to share an allele by descent. There is no minimum r for kin selection: what matters is whether rB > C.',
+      how:'Contrasting cases. Work out r for a full sibling, a half-sibling and a cousin, then explain in two sentences why two strangers who share 99.9% of their DNA still have r of about 0.'},
+  KR:{name:'Kin selection vs reciprocity',lec:'Why be altruistic? and Why cooperate?',kind:'confusion',
+      what:'Kin selection works through indirect fitness: copies of the allele in relatives. Reciprocity works through direct fitness: the helper is helped back later. They need different conditions: relatedness for one; repeated interactions and help that depends on past behaviour for the other.',
+      how:'Contrasting cases. Sort five examples (worker ants, vampire bats, cleaner fish, alarm calls, wild turkey coalitions) into direct and indirect benefits, and name the condition each one needs.'},
+  CO:{name:'Forgetting the cost, or the currency',lec:'Why be altruistic?',kind:'reasoning',
+      what:'Costs and benefits in Hamilton\'s rule are measured in lifetime reproductive success, and the cost to the actor always counts. An argument that lists only benefits, or measures them in energy or nutrients, can\'t say whether helping is favoured.',
+      how:'Worked examples, then on your own. For three scenarios, write down B, C and r in units of reproductive success before deciding; check rB > C; then do two more without the template.'},
+  RA:{name:'"Game theory needs rational animals"',lec:'Why cooperate?',kind:'confusion',
+      what:'Game theory applies because selection favours heritable strategies with higher payoffs, so populations come to behave as if they were optimising. No animal or bacterium has to calculate anything. This is an ultimate explanation, not a claim about the proximate mechanism.',
+      how:'Self-explanation. In two sentences, explain how bacteria with no brains can still reach an evolutionarily stable strategy. Then place your answer on Tinbergen\'s proximate–ultimate distinction.'},
+  SA:{name:'When partner control works',lec:'Why be partners?',kind:'reasoning',
+      what:'Sanctions and reciprocity each work only under particular conditions. Sanctions need a host that can tell partners apart and supply or starve each one separately; reciprocity needs repeated interactions and help that depends on past behaviour. One condition alone is not enough.',
+      how:'Faded worked example. List the conditions for sanctions and for reciprocity, check each one against a new system (gut microbes, cleaner fish), and only then decide which mechanism applies.'},
+  TE:{name:'Testing a hypothesis',lec:'The Science of Adaptation, applied to social evolution',kind:'reasoning',
+      what:'A good test separates hypotheses: it needs a prediction the alternative does not make, many independent comparisons, and a measure of the outcome the hypothesis is about. Observations that both hypotheses predict, or a single counter-example, cannot settle it.',
+      how:'Plausibility vs prediction drill. For each claim, write one observation that both hypotheses predict and one that only the target hypothesis predicts.'}
+};
+const KIND = {intuition:'A deep-rooted intuition', confusion:'Two ideas confused', reasoning:'A reasoning step missed'};
+const KEYS = Object.keys(MC);
+const L = 'abcde';
+// each option: [text, misconception tag or ''] ; k = index of key
+const Q = [
+ {id:'I1',lec:'Why be altruistic?',stem:'What did Hamilton intend inclusive fitness to be?',k:2,o:[
+  ['A measure of how many genes two relatives share','RF'],['A quantity showing that selection acts on groups, not genes','GS'],['The quantity that organisms should appear designed to maximise',''],['The number of offspring an individual raises itself','KR'],['A prediction of when unrelated partners return favours','KR']],
+  why:'Inclusive fitness adds a behaviour\'s effects on relatives\' reproduction, weighted by relatedness, to the actor\'s own. It is what selection leads organisms to appear to maximise.'},
+ {id:'I2',lec:'Why cooperate?',stem:'A vampire bat regurgitates blood for an unrelated roost-mate that failed to feed, and that roost-mate later feeds it in return. Through which route does the helping most plausibly pay?',k:0,o:[
+  ['Direct fitness: the helper itself is more likely to be fed in future',''],['Indirect fitness: the roost-mate carries copies of the helper\'s genes','KR'],['Group benefit: roosts with more sharing outlast roosts with less','GS'],['Rational planning: the bat works out that sharing will pay off later','RA'],['No route is needed, as sharing a surplus meal costs the donor nothing','CO']],
+  why:'The partners are unrelated and help is returned, so the benefit comes back to the helper itself: reciprocity, a direct fitness benefit.'},
+ {id:'I3',lec:'Why be partners?',stem:'Rhizobia fix nitrogen inside legume roots, at a cost to themselves, for the benefit of the plant. Why can Hamilton\'s rule (rB > C) not explain this help on its own?',k:2,o:[
+  ['The plant gains nitrogen rather than offspring, so B is in the wrong currency','CO'],['Hamilton\'s rule needs r of at least 0.5, and plant and bacterium are only distantly related','RF'],['The plant and the bacterium are unrelated, so rB is zero for any value of B',''],['The nitrogen is worth less to the plant than fixing it costs the bacterium','CO'],['Kin selection needs repeated interactions, which rhizobia do not have with their hosts','KR']],
+  why:'Between species there is no relatedness of the kind that matters, so rB = 0. Cooperation between species needs another explanation, such as sanctions or a shared fate.'},
+ {id:'I4',lec:'Why cooperate?',stem:'An economist argues that game theory is the wrong tool for wolf hunting, because wolves cannot judge which option pays best. What is the strongest reply?',k:3,o:[
+  ['Wolves are intelligent enough to compare payoffs, so they can be modelled as rational actors','RA'],['There is none: game theory describes only human choices, so the economist is right','RA'],['Wolves learn to hunt from their parents, so payoffs play no part in their behaviour','RA'],['Selection favours heritable strategies with higher payoffs, so wolves evolve to behave as if rational',''],['Payoffs in the wild are unpredictable, so no strategy can be favoured over another','']],
+  why:'Selection, not calculation, does the optimising: heritable strategies that pay more spread, so the population comes to behave as if it were choosing rationally.'},
+ {id:'I5',lec:'Why be partners?',stem:'In which kind of symbiosis are host sanctions most likely to maintain cooperation?',k:4,o:[
+  ['The partners are evenly matched, and neither controls the other\'s resources','SA'],['The host meets each symbiont only once, and only briefly','SA'],['All symbiont strains share one compartment, so the host cannot target any one','SA'],['The host cannot detect which of its symbionts are providing benefits','SA'],['The host keeps each strain in its own compartment, which it can supply or starve','']],
+  why:'Sanctions need a host that can tell partners apart and act on each one separately, as legumes do by cutting oxygen to individual nodules.'},
+ {id:'I6',lec:'Why be altruistic?',stem:'Ground squirrels give alarm calls that draw predators\' attention to the caller. Which observation would most strongly favour kin selection over a "good of the colony" explanation?',k:0,o:[
+  ['Females call more when close relatives live nearby than when they do not',''],['Colonies with more callers lose fewer members to predators','TE'],['Callers are more likely than non-callers to be caught','TE'],['Calling occurs in many squirrel species, showing it benefits species generally','GS'],['Calling is heritable, so it can respond to selection','TE']],
+  why:'Only a link with the presence of relatives separates the two hypotheses. Colony survival, a cost to callers and heritability are expected under both.'},
+ {id:'I7',lec:'Why be altruistic?',stem:'Haldane said he would lay down his life for two brothers or eight cousins. What is the logic behind these numbers?',k:1,o:[
+  ['Each group would, on average, raise exactly as many offspring as he would','CO'],['Each group carries, on average, exactly as many copies of his genes as he does',''],['Each group would, on average, gain exactly as much in survival as he would lose','CO'],['Each group carries, on average, as many copies of his genes as his child does','RF'],['Each brother and each cousin carries, on average, exactly half of his genes','RF']],
+  why:'Brothers have r = ½ and cousins r = ⅛, so two brothers or eight cousins carry on average as many copies of a given allele as Haldane himself.'},
+ {id:'I8',lec:'Why cooperate?',stem:'Vampire bats share blood meals with roost-mates that failed to feed, and females often roost with the same partners for many years. Which requirement for reciprocity does this long-term roosting satisfy?',k:0,o:[
+  ['Enough repeated interactions to receive help in the future',''],['Ability to adjust help based on a partner\'s past behaviour','SA'],['Low relatedness between partners, so that kin selection is ruled out','KR'],['Ability of a donor to tell which partner is most in need','SA'],['Benefits of receiving help that exceed the costs of giving it','SA']],
+  why:'Long-term roosting gives the repeated interactions reciprocity needs. The other requirements are real but are met by other features of the system.'},
+ {id:'I9',lec:'Why be altruistic?',fact:true,stem:'What makes an animal society eusocial?',k:4,o:[
+  ['Several generations of adults live together in one nest',''],['All of its members are close relatives, such as full siblings',''],['Its members share food and defend a common territory',''],['Its members take turns to breed across successive years',''],['It has non-reproductive castes, such as sterile workers','']],
+  why:'Eusociality is defined by a reproductive division of labour, with non-reproductive castes.'},
+ {id:'I10',lec:'Why be partners?',fact:true,stem:'In the mutualism between legumes and rhizobia, what do the rhizobia provide to the plant?',k:0,o:[
+  ['Nitrogen fixed from the air and turned into a usable form',''],['Carbon fixed by photosynthesis and passed into the roots',''],['Phosphorus taken up from soil beyond the plant\'s own roots',''],['Chemical defences that protect the roots from herbivores',''],['Water drawn up from deep soil layers during droughts','']],
+  why:'Rhizobia fix atmospheric nitrogen into ammonium, which the plant uses; the plant supplies carbon.'},
+ {id:'I11',lec:'Why be altruistic?',stem:'A sterile worker ant never reproduces but helps her mother raise more sisters. In Hamilton\'s terms, how is an allele for helping favoured?',k:0,o:[
+  ['Indirect fitness: copies of the allele carried by her mother\'s extra offspring',''],['Direct fitness: copies passed on through the colony\'s new queens','KR'],['Direct fitness: copies kept alive by her own longer survival','KR'],['Reciprocity: sisters who will later return the help','KR'],['Indirect fitness: she will reproduce herself later if she becomes queen','KR']],
+  why:'A sterile worker has no direct fitness; the allele spreads through copies in the relatives she helps raise.'},
+ {id:'I12',lec:'Why be altruistic?',stem:'A field guide says that ground squirrels give alarm calls "so that the species survives predation". What is the main problem with this explanation?',k:0,o:[
+  ['A calling allele spreads only if its effects on copies of itself, in the caller and its relatives, outweigh its cost',''],['None: behaviours that protect the species spread because such species go extinct less often','GS'],['Squirrels cannot know that the species benefits, so they cannot be calling for that reason','RA'],['Calling costs the caller nothing, so it needs no evolutionary explanation','CO'],['Calls are learned, so they cannot be shaped by natural selection','RA']],
+  why:'The explanation must work at the level of alleles: calling is favoured only if rB > C summed over those who benefit, which is why relatives matter.'},
+ {id:'I13',lec:'Why be altruistic?',stem:'Two full siblings share about 99.9% of their DNA sequence, but so do two unrelated people. Why is the siblings\' relatedness r = 0.5?',k:1,o:[
+  ['Mutation since their parents\' generation has reduced the share they have in common',''],['r measures how much more likely they are than random individuals to share an allele by descent',''],['Only genes that affect social behaviour count towards r','RF'],['Each sibling has half of each parent\'s DNA, so they share half of their whole genome','RF'],['Siblings compete for parental care, which halves their effective relatedness','']],
+  why:'Relatedness is about sharing alleles by descent above the population background, not about the share of DNA sequence.'},
+ {id:'I14',lec:'Why cooperate?',stem:'Bacteria that secrete iron-scavenging molecules, a public good, behave as game-theory models predict, although they have no brains. Why does game theory still apply?',k:0,o:[
+  ['Selection on heritable strategies leads populations to behave as if optimising payoffs',''],['Bacteria sense their payoffs chemically and choose the best option','RA'],['It does not: game theory applies only to animals that can learn','RA'],['Bacteria in a colony are clones, so they act for the good of the colony','GS'],['Producing public goods costs nothing, so any strategy is stable','CO']],
+  why:'Game theory describes the outcome of selection on heritable strategies; no decision-making is needed.'},
+ {id:'I15',lec:'Why be altruistic?',stem:'A subordinate wild turkey helps his brother court females, with B = 6.1 and C = 0.9. Would Hamilton\'s rule still be satisfied if they were half-brothers (r = 0.25)?',k:3,o:[
+  ['No: rB is about 0.76, which is less than C',''],['Yes: rB is about 2.6, which is greater than C',''],['No: r is 0.25, below the minimum of 0.5 for helping','RF'],['Yes: rB is about 1.5, which is greater than C',''],['No: C is 0.9, which is greater than r = 0.25','CO']],
+  why:'rB = 0.25 × 6.1 ≈ 1.5, which exceeds C = 0.9. There is no minimum r: the comparison is rB against C.'},
+ {id:'I16',lec:'Why be partners?',stem:'Why might vertical transmission (from parent to offspring) favour more cooperative symbionts?',k:3,o:[
+  ['Symbionts infect many unrelated hosts, spreading the benefits of cooperation','GS'],['Vertical transmission lowers relatedness among symbionts, so strains compete less','RF'],['Hosts can more easily sanction symbionts by restricting their oxygen supply','SA'],['Symbionts share their host\'s fate and are more related to each other',''],['Cooperation becomes less costly, as symbionts no longer need to reproduce','CO']],
+  why:'With vertical transmission a symbiont\'s success depends on its host\'s, and the symbionts within a host are closely related, so harming the host harms copies of themselves.'},
+ {id:'I17',lec:'Why be partners?',stem:'Suppose host sanctions maintain nitrogen fixation by rhizobia. A wild strain is then found that multiplies inside host tissue while giving no benefit, and has higher fitness than beneficial strains. What does this show?',k:0,o:[
+  ['Sanctions are not fool-proof: some cheats escape them',''],['Sanctions play no part at all in maintaining nitrogen fixation','TE'],['Rhizobia must be closely related to their host plants','RF'],['Nitrogen fixation costs rhizobia nothing in the wild','CO'],['The cheat must be a laboratory artefact, not a wild strain','TE']],
+  why:'One successful cheat shows sanctions are imperfect, not that they do nothing: a single counter-example cannot overturn a general pattern.'},
+ {id:'I18',lec:'Why be partners?',stem:'A researcher claims that across plant species, fungi passed on through seeds are more beneficial to their hosts than fungi picked up from the soil. Which study would best test this?',k:3,o:[
+  ['Compare one seed-borne and one soil-acquired fungus, measuring host growth with and without each','TE'],['Compare many associations of both kinds, measuring each host\'s immune response to its fungus','TE'],['Compare many associations of both kinds, measuring relatedness among fungi within each host',''],['Compare many associations of both kinds, measuring host fitness lost when the fungus is removed',''],['Compare many associations of both kinds, measuring how much host carbon each fungus takes up','']],
+  why:'A comparative test needs many independent associations and a direct measure of benefit to the host.'},
+ {id:'I19',lec:'Why be altruistic?',stem:'Queens in some living eusocial species mate with many males. A student argues that this refutes the monogamy hypothesis for the origin of eusociality. What is the best response?',k:3,o:[
+  ['It counts against it, as workers there are related to nest-mates by only 0.25','RF'],['It supports it, as multiple mating raises genetic diversity and colony output','GS'],['It does not count against it, as workers are still related by 0.5, however often the queen mates','RF'],['It does not count against it, provided that multiple mating arose after eusociality',''],['It is beside the point, as the hypothesis concerns relatedness, not mating','TE']],
+  why:'The hypothesis is about the origin of eusociality: it predicts monogamy at the transition, which later multiple mating does not contradict.'},
+ {id:'I20',lec:'Why be partners?',stem:'The human IgA antibody response is needed for the gut bacterium Bacteroides fragilis to hold a stable niche in the gut lining, excluding competitors. Which route to cooperation does this best illustrate?',k:0,o:[
+  ['Sanctions, which work here because the host controls the microbes\' environment',''],['Reciprocity, which works here because host and microbes are evenly matched partners','SA'],['Kin selection, which works here because related gut microbes carry more cooperative genes','KR'],['Horizontal transmission, which works here because each infant acquires its microbes anew','SA'],['Vertical transmission, which works here because mothers pass gut microbes to their infants','SA']],
+  why:'The host controls which microbes can hold the niche: a form of host control, like sanctions.'},
+ {id:'I21',lec:'Why be partners?',stem:'According to sanctions theory, how strongly must a host penalise rhizobia that fail to fix nitrogen to promote nitrogen fixation?',k:1,o:[
+  ['Sanctions need to kill non-fixing rhizobia outright before fixation rises','SA'],['Even weak sanctions promote a much higher level of nitrogen fixation',''],['Sanctions work only when the host and rhizobia are closely related','KR'],['Strong sanctions are needed, as weak ones lower nitrogen fixation','SA'],['Sanctions have little effect, as rhizobia cannot sense the penalty','']],
+  why:'In sanctions models, even a modest fitness penalty for non-fixers shifts selection towards fixing.'},
+ {id:'I22',lec:'Why cooperate?',stem:'Two wolves each choose to hunt or not. A wolf\'s payoff is 4 if both hunt, 1 if it hunts alone, 2 if only its partner hunts, and 0 if neither does. Which strategy is evolutionarily stable, and why?',k:3,o:[
+  ['Hunt, as two hunters together earn the highest total payoff','GS'],['Don\'t hunt, as it avoids the risk of hunting with an idle partner','CO'],['Don\'t hunt, as a wolf does well when its partner hunts alone',''],['Hunt, as it pays more than not hunting whatever the partner does',''],['A mixture of the two, as each strategy does best when it is rare','']],
+  why:'Hunting pays 4 rather than 2 if the partner hunts, and 1 rather than 0 if not, so it is the better strategy for each wolf. The pair\'s total is not what selection maximises.'},
+ {id:'I23',lec:'Why be altruistic?',stem:'In Hamilton\'s rule, rB > C, what does C represent?',k:4,o:[
+  ['The cost to the recipient, in lifetime reproductive output','CO'],['The cost to the actor, in energy spent on the behaviour','CO'],['The benefit forgone by the actor\'s relatives as a whole',''],['The chance that the actor and recipient share an allele','RF'],['The cost to the actor, in lifetime reproductive output','']],
+  why:'C is the cost to the actor, measured in the same currency as B: lifetime reproductive success.'},
+ {id:'I24',lec:'Why be partners?',fact:true,stem:'Legume hosts sanction nodules whose rhizobia do not fix nitrogen. How do they do this?',k:3,o:[
+  ['By producing antibiotics that kill the rhizobia inside',''],['By refusing to form any new nodules on their roots',''],['By releasing the rhizobia back into the soil early',''],['By restricting the supply of oxygen to those nodules',''],['By supplying those nodules with extra nitrogen instead','']],
+  why:'Hosts reduce oxygen supply to non-fixing nodules, which slows the rhizobia inside.'}
+];
+const PROBE = ['I1','I2','I3','I4','I5','I6','I9','I13'];
+const MAXQ = 16, PRIOR = 0.25;
+const byId = Object.fromEntries(Q.map(q=>[q.id,q]));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+let S; // session state
+function fresh(pool){ return {p:Object.fromEntries(KEYS.map(k=>[k,PRIOR])),n:Object.fromEntries(KEYS.map(k=>[k,0])),seen:[],log:[],pool:pool||null,answering:null,sim:null}; }
+
+// likelihood of choosing an option tagged m, given hold / not hold
+function lik(q,m){ const k=q.o.filter(x=>x[1]===m).length; if(!k) return null;
+  const a=Math.min(.75,.5+.1*(k-1)), b=Math.min(.4,.1*k); return [a,b]; }
+function update(q,choice){
+  for(const m of KEYS){ const ab=lik(q,m); if(!ab) continue; const [a,b]=ab;
+    const hit = q.o[choice][1]===m; const lh = hit?a:1-a, ln = hit?b:1-b;
+    const p=S.p[m]; S.p[m]= p*lh/(p*lh+(1-p)*ln); S.n[m]++; }
+}
+const H = p => p<=0||p>=1?0:-(p*Math.log2(p)+(1-p)*Math.log2(1-p));
+function nextItem(){
+  if(S.seen.length>=MAXQ) return null;
+  const avail = (S.pool||Q.map(q=>q.id)).filter(id=>!S.seen.includes(id));
+  if(!avail.length) return null;
+  if(!S.pool){ const pr=PROBE.find(id=>!S.seen.includes(id)); if(pr) return pr; }
+  const factsAsked = S.seen.filter(id=>byId[id].fact).length;
+  const done = S.seen.length>=12 && factsAsked>=2 && KEYS.every(m=>S.n[m]>=2 && (S.p[m]<.12||S.p[m]>.88||S.n[m]>=4));
+  if(done && !S.pool) return null;
+  let best=null,bs=-1;
+  for(const id of avail){ const q=byId[id]; let s=0;
+    for(const m of KEYS){ if(lik(q,m)) s += H(S.p[m])*(1+S.p[m]) * (S.n[m]<2?1.3:1); }
+    if(q.fact) s+= S.seen.filter(x=>byId[x].fact).length<2 ? .9 : .2; s += Math.random()*.05;
+    if(s>bs){bs=s;best=id;} }
+  return best;
+}
+
+function bars(){
+  $('bars').innerHTML = KEYS.map(m=>{const p=S.p[m], c=p>.7?'red':p>.35?'hot':'';
+    const pc=Math.min(97,Math.max(3,Math.round(p*100)));
+    const e = S.n[m]? `${pc}% · ${S.n[m]} question${S.n[m]>1?'s':''}` : 'not yet probed';
+    return `<div class="bar"><label><span>${esc(MC[m].name)}</span><em>${e}</em></label><div class="track"><i class="${c}" style="width:${Math.max(3,p*100)}%"></i></div></div>`;}).join('');
+}
+
+function ask(){
+  const id = nextItem(); bars();
+  if(!id) return report();
+  const q=byId[id]; S.answering=id;
+  const firstOn = $('stage').dataset.first==='1';
+  $('stage').innerHTML = `
+   <div class="progress"><i style="width:${100*S.seen.length/MAXQ}%"></i></div>
+   <div class="meta"><span>Question ${S.seen.length+1}${S.pool?' · tailored practice':''}</span><span class="lec">${esc(q.lec)}</span></div>
+   <p class="stem">${esc(q.stem)}</p>
+   ${firstOn && !S.sim ? `<div class="first" id="first"><label for="mine" class="note">Answer in your own words first. Committing before you see the options makes the practice stick.</label><textarea id="mine" placeholder="Your answer, a sentence is enough"></textarea><div class="row" style="margin-top:0"><button class="go" id="show">Show the options</button></div></div>`:''}
+   <ol class="opts" id="opts" ${firstOn && !S.sim ? 'hidden':''}>${q.o.map((x,i)=>`<li><button class="opt" data-i="${i}"><b>${L[i]}</b><span>${esc(x[0])}</span></button></li>`).join('')}</ol>
+   <div id="fb"></div>
+   <div class="row"><label class="toggle"><input type="checkbox" id="firstT" ${firstOn?'checked':''}> Answer in my own words before seeing the options</label></div>`;
+  $('firstT').onchange = e => { $('stage').dataset.first = e.target.checked?'1':'0'; };
+  if($('show')) $('show').onclick = ()=>{ $('first').hidden=true; $('opts').hidden=false; $('opts').querySelector('button').focus(); };
+  $('opts').onclick = e => { const b=e.target.closest('.opt'); if(b && !b.disabled) answer(+b.dataset.i); };
+}
+
+function answer(i){
+  const q=byId[S.answering]; if(!q) return;
+  S.seen.push(q.id); S.log.push({id:q.id,choice:i,ok:i===q.k});
+  update(q,i); bars();
+  const btns=[...document.querySelectorAll('.opt')]; btns.forEach((b,j)=>{b.disabled=true; if(j===q.k) b.classList.add('right'); else if(j===i) b.classList.add('wrong');});
+  const tag=q.o[i][1];
+  $('fb').innerHTML = `<div class="fb ${i===q.k?'':'miss'}"><p><b>${i===q.k?'Right.':'Not quite.'}</b> ${esc(q.why)}</p>${i!==q.k&&tag?`<p class="note">Option ${L[i]} is a common trap: ${esc(MC[tag].name)}.</p>`:''}</div>
+   <div class="row"><button class="go" id="nx">${S.seen.length>=MAXQ?'See my report':'Next question'}</button></div>`;
+  S.answering=null;
+  if(!S.sim){ $('nx').onclick=ask; $('nx').focus(); }
+  else $('nx').onclick=()=>{ clearTimeout(timer); if(pending){ const f=pending; pending=null; f(); } };
+}
+
+function report(){
+  bars(); const log=S.log, right=log.filter(x=>x.ok).length;
+  const ev=m=>log.filter(x=>byId[x.id].o[x.choice][1]===m).map(x=>{const q=byId[x.id];return `"${q.o[x.choice][0]}"`;});
+  const likely=KEYS.filter(m=>S.p[m]>=.7), check=KEYS.filter(m=>S.p[m]>=.35&&S.p[m]<.7), ok=KEYS.filter(m=>S.p[m]<.35&&S.n[m]>=2), thin=KEYS.filter(m=>S.p[m]<.35&&S.n[m]<2);
+  const facts=log.filter(x=>byId[x.id].fact&&!x.ok).map(x=>byId[x.id]);
+  const stray=log.filter(x=>!x.ok&&!byId[x.id].fact&&!byId[x.id].o[x.choice][1]).map(x=>byId[x.id]);
+  const card=(m,cls,lab)=>`<div class="mc"><h3>${esc(MC[m].name)} <span class="tag ${cls}">${lab}</span></h3>
+    <p class="ev">${esc(KIND[MC[m].kind])} · revisit <b>${esc(MC[m].lec)}</b>${ev(m).length?` · you chose ${esc(ev(m).slice(0,2).join(' and '))}`:''}</p>
+    <p>${esc(MC[m].what)}</p><div class="how"><b>How to revise it.</b> ${esc(MC[m].how)}</div></div>`;
+  const target=[...likely,...check];
+  $('stage').innerHTML = `<div class="report">
+   <h2>${target.length?'Your sticking points':'No consistent misunderstandings found'}</h2>
+   <p class="lead">${right} of ${log.length} answered correctly, but the score matters less than the pattern.${log.length<MAXQ&&!S.pool?` The practice stopped after ${log.length} questions because the evidence on every idea was already clear.`:''} ${target.length?'These are the ideas your wrong answers point to, most likely first.':'Your wrong answers did not point to any one misunderstanding.'}</p>
+   ${likely.map(m=>card(m,'t-likely','likely')).join('')}
+   ${check.map(m=>card(m,'t-check','worth checking')).join('')}
+   ${facts.length?`<div class="mc"><h3>Facts to recheck <span class="tag t-check">${facts.length}</span></h3><p class="ev">Recall, not misunderstanding</p><p>${facts.map(q=>esc(q.stem)).join('<br>')}</p><div class="how"><b>How to revise it.</b> Retrieval practice: make these into flashcards and test yourself on them over several days, rather than rereading.</div></div>`:''}
+   ${stray.length?`<p class="note">${stray.length} other wrong answer${stray.length>1?'s':''} did not match a known pattern: worth a look in the lecture notes.</p>`:''}
+   ${ok.length?`<h3 style="font-size:17px;margin-top:6px">Looks solid</h3><div class="solid">${ok.map(m=>`<span class="tag t-ok">${esc(MC[m].name)}</span>`).join('')}</div>`:''}
+   ${thin.length?`<p class="note">Not enough evidence yet on: ${thin.map(m=>esc(MC[m].name)).join(', ')}.</p>`:''}
+   <div class="row">
+     ${target.length?`<button class="go" id="tail">Practise my sticking points</button>`:''}
+     <button class="ghost" id="again">Start again</button>
+   </div>
+   <p class="note">Tailored practice uses unseen questions that probe your sticking points, with one or two review questions mixed in. In the full version, new questions would be written to fill gaps in the bank.</p></div>`;
+  $('again').onclick=()=>{ $('simbar').hidden=true; start(); };
+  if($('tail')) $('tail').onclick=()=>{ const pool=Q.filter(q=>!S.seen.includes(q.id)&&(target.some(m=>lik(q,m))||q.fact)).map(q=>q.id);
+    const extra=Q.filter(q=>!S.seen.includes(q.id)&&!pool.includes(q.id)).slice(0,2).map(q=>q.id);
+    const keep={p:{...S.p},n:{...S.n}};
+    if(!pool.length){ $('tail').textContent='No unseen questions left in this prototype'; $('tail').disabled=true; return; }
+    S=fresh([...pool,...extra]); S.p=keep.p; S.n=keep.n; ask(); };
+  $('stage').querySelector('h2').setAttribute('tabindex','-1'); if(!S.sim) $('stage').querySelector('h2').focus();
+}
+
+// simulated students
+const PERSONA = {
+  group:{hold:{GS:.75,CO:.35},ability:.8,factMiss:.1},
+  kin:{hold:{KR:.75},ability:.82,factMiss:.15},
+  facts:{hold:{},ability:.92,factMiss:.85}
+};
+let rnd=Math.random;
+function seeded(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function simChoose(q,P){
+  if(q.fact) return rnd()<P.factMiss? (q.k+1+Math.floor(rnd()*4))%5 : q.k;
+  const tagged=Object.keys(P.hold).filter(m=>q.o.some(x=>x[1]===m));
+  for(const m of tagged){ if(rnd()<P.hold[m]){ const opts=q.o.map((x,i)=>x[1]===m?i:-1).filter(i=>i>=0); return opts[Math.floor(rnd()*opts.length)]; } }
+  if(rnd()<P.ability) return q.k;
+  const w=q.o.map((x,i)=>i).filter(i=>i!==q.k); return w[Math.floor(rnd()*w.length)];
+}
+let timer=null, pending=null;
+const SIM={paused:false,speed:1,name:''};
+const NAMES={group:'Simulated student: "for the good of the group"',kin:'Simulated student: mixes up kin selection and reciprocity',facts:'Simulated student: strong, but shaky on facts'};
+function later(fn,ms){ pending=fn; if(!SIM.paused) timer=setTimeout(()=>{ const f=pending; pending=null; f&&f(); }, ms*SIM.speed); }
+function simUI(on){ $('simbar').hidden=!on; if(on){ $('simwho').textContent=NAMES[SIM.name]; } setPaused(false); }
+function setPaused(p){ SIM.paused=p; if(p) clearTimeout(timer); $('simpause').textContent=p?'Resume':'Pause'; $('simstep').disabled=!p; $('simstat').textContent=p?'· paused':'';
+  if(!p && pending){ clearTimeout(timer); later(pending,300); } }
+function simulate(name){
+  clearTimeout(timer); pending=null; rnd=seeded({group:7,kin:11,facts:5}[name]); SIM.name=name; start(); S.sim=PERSONA[name]; simUI(true);
+  const step=()=>{ if(!S.answering){ endSim(); return; }
+    const q=byId[S.answering]; const c=simChoose(q,S.sim);
+    later(()=>{ answer(c); later(()=>{ ask(); if(S.answering) step(); else endSim(); }, 2600); }, 1800); };
+  step();
+}
+function endSim(){ clearTimeout(timer); pending=null; if(S && S.sim){ if(!document.querySelector('.report')) report(); S.sim=null; } $('simstat').textContent='· finished'; $('simpause').disabled=true; $('simstep').disabled=true; }
+$('simpause').onclick=()=>setPaused(!SIM.paused);
+$('simstep').onclick=()=>{ if(pending){ const f=pending; pending=null; f(); } };
+$('simstop').onclick=()=>{ clearTimeout(timer); pending=null; $('simbar').hidden=true; start(); };
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{ SIM.speed=+b.dataset.speed; document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+function start(){ clearTimeout(timer); pending=null; S=fresh(); ask(); }
+
+document.querySelectorAll('[data-persona]').forEach(b=>b.onclick=()=>{ $('simpause').disabled=false; simulate(b.dataset.persona); $('simbar').scrollIntoView({behavior:'smooth',block:'start'}); });
+$('stage').dataset.first='0';
+start();
+}
+</script>
+</body>
+</html>
