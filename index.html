@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-design="c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sticking points: social evolution</title>
 <meta name="claude:search" content="An adaptive diagnostic practice quiz on social evolution (kin selection, cooperation, mutualism) for a university evolution course. A student answers questions chosen one at a time from their earlier answers, and receives a report of likely misconceptions, lectures to revisit and revision methods, plus tailored follow-up practice. Includes simulated students for demonstration and runs entirely in the browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, encouraging tutor; precise, never cute.
    IDEA: a field notebook in which the tool records evidence about each idea, like tallying observations.
@@ -36,6 +36,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .chip:hover{border-color:var(--hon)}
 .note{font-size:13px;color:var(--mute)}
 </style>
+<div class="mast" aria-hidden="false"><span class="m-course">BIOL 336 · Evolution</span></div>
 <header class="band">
   <div>
     <h1>Find your sticking points: social evolution</h1>
@@ -145,35 +146,131 @@ footer{color:var(--mute);font-size:13px;padding-top:0}
 .t-ok{background:light-dark(#e9f7ef,#13301f);color:var(--ok)}
 .mc p{margin:6px 0}
 .mc .how{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px}
+.mc .co{font-size:14.5px;color:var(--mute);margin-top:8px}
+.mc .co b{color:var(--ink)}
 .mc .ev{font-size:14px;color:var(--mute)}
 .solid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
 </style>
-<footer class="band">Built as a prototype for a teaching-development proposal. Questions and diagnostic tags are illustrative and are not marked or recorded.</footer>
+
+<style>
+/* ---------- design options (preview) ---------- */
+.mast{display:none}
+:root[data-design]{color-scheme:light}
+:root[data-design] .card,:root[data-design] .mc,:root[data-design] .fb,:root[data-design] .mc .how,:root[data-design] textarea,:root[data-design] .simbar{border-radius:0}
+:root[data-design] button{border-radius:2px}
+:root[data-design] .track,:root[data-design] .track i,:root[data-design] .progress{border-radius:0}
+:root[data-design] .tag,:root[data-design] .lec{border-radius:0}
+
+/* A. UBC calendar: UBC Blue masthead band, Libre Baskerville, ruled sections */
+:root[data-design=a]{--bg:#ffffff;--ink:#1b1b1b;--mute:#555a60;--line:#c9d1da;--card:#f4f6f9;--hon:#0077C8;--honbg:#e6f1fa;--ok:#0055B7;--bad:#002145;--leaf:#97D4E9}
+:root[data-design=a] body{font:17px/1.6 "Libre Franklin",Arial,sans-serif}
+:root[data-design=a] h1,:root[data-design=a] h2,:root[data-design=a] h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;color:#002145}
+:root[data-design=a] .mast{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;background:#002145;color:#fff;padding:10px max(4vw,16px);font:14px/1.3 "Libre Franklin",sans-serif;letter-spacing:.02em}
+:root[data-design=a] .mast .m-course{font-family:"Libre Baskerville",serif;font-size:16px}
+:root[data-design=a] header.band{border-bottom:3px double #002145;margin-bottom:14px}
+:root[data-design=a] .card{background:#fff;border:1px solid #c9d1da;border-top:4px solid #002145}
+:root[data-design=a] .chip{background:#fff;border-color:#0055B7;color:#0055B7}
+:root[data-design=a] .go{background:#002145;color:#fff}
+:root[data-design=a] .opt{border-width:1px}
+:root[data-design=a] .opt b,:root[data-design=a] .tag{font-family:"Libre Baskerville",serif}
+:root[data-design=a] .opt.right{background:#e6f1fa;border-color:#0055B7}
+:root[data-design=a] .opt.wrong{background:#f2f2f2;border-color:#002145}
+:root[data-design=a] .t-likely{background:#002145;color:#fff}
+:root[data-design=a] .t-check{background:#e6f1fa;color:#0055B7}
+:root[data-design=a] .t-ok{background:#fff;color:#0055B7;outline:1px solid #97D4E9}
+:root[data-design=a] .lec{background:transparent;color:#0055B7;font-style:italic;padding:0}
+:root[data-design=a] .simbar{background:#e6f1fa;border-color:#0055B7}
+
+/* B. Exam booklet: warm paper, black ink, UBC Blue rules, EB Garamond throughout */
+:root[data-design=b]{--bg:#fbf9f3;--ink:#161616;--mute:#5b5850;--line:#d8d2c2;--card:#fbf9f3;--hon:#0055B7;--honbg:#ffffff;--ok:#0055B7;--bad:#002145;--leaf:#b9c7d8}
+:root[data-design=b] body{font:19px/1.55 "EB Garamond",Georgia,serif}
+:root[data-design=b] h1,:root[data-design=b] h2,:root[data-design=b] h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;color:#002145}
+:root[data-design=b] h1{font-size:clamp(30px,3.6vw,42px)}
+:root[data-design=b] .mast{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:14px 16px 0;font:italic 16px/1.3 "EB Garamond",serif;color:#002145;border-bottom:1px solid #002145;margin:0 max(4vw,16px);padding-bottom:6px}
+:root[data-design=b] header.band{text-align:left;border-bottom:1px solid #002145;box-shadow:0 3px 0 -2px #fbf9f3,0 4px 0 -2px #002145;margin-bottom:16px}
+:root[data-design=b] .card{background:transparent;border:0;border-top:1px solid #002145;padding-left:0;padding-right:0}
+:root[data-design=b] aside.card{border-left:1px solid #d8d2c2;padding-left:22px;border-top:1px solid #002145}
+:root[data-design=b] .chip{background:transparent;border:1px solid #002145;color:#002145;font-style:italic}
+:root[data-design=b] .go{background:#002145;color:#fbf9f3}
+:root[data-design=b] .ghost{background:transparent}
+:root[data-design=b] .opt{background:transparent;border:0;border-bottom:1px dotted #bdb6a3;padding:8px 4px}
+:root[data-design=b] .opt b::before{content:"("}:root[data-design=b] .opt b::after{content:")"}
+:root[data-design=b] .opt b{font-family:"EB Garamond",serif;font-weight:400;font-style:italic}
+:root[data-design=b] .opt.right{background:#e9eef6;border-bottom-color:#0055B7}
+:root[data-design=b] .opt.wrong{background:#efece4}
+:root[data-design=b] .fb{background:transparent;border-left:2px solid #002145}
+:root[data-design=b] .mc{background:transparent;border:0;border-top:1px solid #d8d2c2;padding-left:0;padding-right:0}
+:root[data-design=b] .mc .how{background:transparent;border-left:2px solid #0055B7;padding-left:12px}
+:root[data-design=b] .tag{font-family:"EB Garamond",serif;font-style:italic;font-weight:400;background:transparent;border:1px solid currentColor}
+:root[data-design=b] .t-likely{color:#002145}:root[data-design=b] .t-check{color:#0055B7}:root[data-design=b] .t-ok{color:#5b5850}
+:root[data-design=b] .lec{background:transparent;font-style:italic;color:#0055B7;padding:0}
+:root[data-design=b] .simbar{background:#fff;border-color:#002145}
+:root[data-design=b] .track{height:8px;background:#ebe6d8}
+
+/* C. Lecture slides (course design P2): Cambria/Calibri equivalents, deep ocean + vermilion, thin rules, serif italic labels */
+:root[data-design=c]{--bg:#ffffff;--ink:#1E2A36;--mute:#5E6B78;--line:#C9D3DC;--card:#ffffff;--hon:#2F6690;--honbg:#eef3f7;--ok:#2F6690;--bad:#B84A00;--leaf:#AEBBC7}
+:root[data-design=c] body{font:17.5px/1.55 Carlito,Calibri,"Segoe UI",sans-serif}
+:root[data-design=c] h1,:root[data-design=c] h2,:root[data-design=c] h3{font-family:Caladea,Cambria,Georgia,serif;font-weight:400;color:#0B2545}
+:root[data-design=c] .mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:10px max(4vw,16px);border-bottom:1px solid #C9D3DC;font:15px/1.3 Carlito,Calibri,sans-serif;color:#5E6B78}
+:root[data-design=c] .mast .m-course{font-family:Caladea,Cambria,serif;font-style:italic;color:#3D1A63}
+:root[data-design=c] .mast .m-course::after{content:"";display:inline-block;width:42px;height:6px;margin-left:10px;vertical-align:2px;background:linear-gradient(90deg,#3D1A63 0 30%,transparent 30% 35%,#3D1A63 35% 65%,transparent 65% 70%,#3D1A63 70%)}
+:root[data-design=c] .card{border:0;border-top:1px solid #C9D3DC;padding-left:0;padding-right:0}
+:root[data-design=c] aside.card{border-left:1px solid #C9D3DC;padding-left:22px}
+:root[data-design=c] .chip{background:transparent;border:1px solid #C9D3DC;color:#2F6690;font-family:Caladea,Cambria,serif;font-style:italic}
+:root[data-design=c] .go{background:#0B2545;color:#fff}
+:root[data-design=c] .opt{border:1px solid #C9D3DC}
+:root[data-design=c] .opt b{font-family:Caladea,Cambria,serif;font-weight:400;font-style:italic;color:#2F6690}
+:root[data-design=c] .opt.right{background:#eef3f7;border-color:#2F6690}
+:root[data-design=c] .opt.wrong{background:#fbf1ea;border-color:#B84A00}
+:root[data-design=c] .fb{background:transparent;border-left:2px solid #2F6690}:root[data-design=c] .fb.miss{border-left-color:#B84A00}
+:root[data-design=c] .mc{border:0;border-top:1px solid #C9D3DC;padding-left:0;padding-right:0}
+:root[data-design=c] .mc .how{background:transparent;border-left:2px solid #2F6690;padding-left:12px}
+:root[data-design=c] .tag{background:transparent;font-family:Caladea,Cambria,serif;font-style:italic;font-weight:400;padding:0}
+:root[data-design=c] .t-likely{color:#B84A00}:root[data-design=c] .t-check{color:#2F6690}:root[data-design=c] .t-ok{color:#5E6B78}
+:root[data-design=c] .lec{background:transparent;font-family:Caladea,Cambria,serif;font-style:italic;color:#2F6690;padding:0}
+:root[data-design=c] .simbar{background:#fff;border-color:#C9D3DC}
+:root[data-design=c] .progress i{background:#2F6690}
+</style>
+<footer class="band">Prototype. The questions and diagnostic tags are illustrative; answers are not marked or recorded.</footer>
 
 <script>
 {
 const MC = {
   GS:{name:'"For the good of the group"',lec:'Why be altruistic?',kind:'intuition',
       what:'Explaining a behaviour by its benefit to the group or species. Selection favours an allele by its effect on copies of itself: helping spreads when its cost to the helper is outweighed by benefits to others carrying copies (rB > C), not because the group or species does better.',
-      how:'Confront the intuition with a prediction. For one case (e.g. alarm calls), write what "good of the group" predicts and what kin selection predicts (who calls when relatives are, or aren\'t, nearby?), then check which the data support.'},
+      how:'Confront the intuition with a prediction. For one case (e.g. alarm calls), write what "good of the group" predicts and what kin selection predicts (who calls when relatives are, or aren\'t, nearby?), then check which the data support.',
+      company:'Konrad Lorenz, a Nobel laureate, assumed behaviour evolved for the good of the species, and the myth of lemmings killing themselves for their population still circulates from a staged scene in a 1958 Disney film. More than half of 629 Japanese university students surveyed held this view, whether or not they had studied biology (Yamanoi et al. 2018).',
+      other:'Group-level (“multilevel”) selection is a live research area, but it is not “good of the species”: it still needs selection between groups to outweigh selection within them, where cheats do better.'},
   RF:{name:'Relatedness as "share of the genome"',lec:'Why be altruistic?',kind:'confusion',
       what:'r is not the fraction of DNA two individuals share (any two people share over 99%). It measures how much more likely they are than random members of the population to share an allele by descent. There is no minimum r for kin selection: what matters is whether rB > C.',
-      how:'Contrasting cases. Work out r for a full sibling, a half-sibling and a cousin, then explain in two sentences why two strangers who share 99.9% of their DNA still have r of about 0.'},
+      how:'Contrasting cases. Work out r for a full sibling, a half-sibling and a cousin, then explain in two sentences why two strangers who share 99.9% of their DNA still have r of about 0.',
+      company:'The anthropologist Sherwood Washburn argued that because all humans share over 99% of their genes, selection should favour helping everyone. Dawkins (1979) listed this among twelve common misunderstandings of kin selection, and popular claims such as “we share half our DNA with bananas” mix up the same two kinds of sharing.',
+      other:'Genetics courses use “shared DNA” to mean sequence identity. Relatedness asks a different question: how much more likely than chance two individuals are to share an allele by descent.'},
   KR:{name:'Kin selection vs reciprocity',lec:'Why be altruistic? and Why cooperate?',kind:'confusion',
       what:'Kin selection works through indirect fitness: copies of the allele in relatives. Reciprocity works through direct fitness: the helper is helped back later. They need different conditions: relatedness for one; repeated interactions and help that depends on past behaviour for the other.',
-      how:'Contrasting cases. Sort five examples (worker ants, vampire bats, cleaner fish, alarm calls, wild turkey coalitions) into direct and indirect benefits, and name the condition each one needs.'},
+      how:'Contrasting cases. Sort five examples (worker ants, vampire bats, cleaner fish, alarm calls, wild turkey coalitions) into direct and indirect benefits, and name the condition each one needs.',
+      company:'West, El Mouden and Gardner (2011) list treating kin selection and reciprocity as rival explanations of altruism among sixteen common misconceptions in research on human cooperation, across psychology, economics and anthropology.',
+      other:'Psychology and economics often call any helping “altruism”. In evolutionary biology, help that is repaid is not altruism: the helper gains directly.'},
   CO:{name:'Forgetting the cost, or the currency',lec:'Why be altruistic?',kind:'reasoning',
       what:'Costs and benefits in Hamilton\'s rule are measured in lifetime reproductive success, and the cost to the actor always counts. An argument that lists only benefits, or measures them in energy or nutrients, can\'t say whether helping is favoured.',
-      how:'Worked examples, then on your own. For three scenarios, write down B, C and r in units of reproductive success before deciding; check rB > C; then do two more without the template.'},
+      how:'Worked examples, then on your own. For three scenarios, write down B, C and r in units of reproductive success before deciding; check rB > C; then do two more without the template.',
+      company:'Researchers find this hard too. Studies of human food sharing have often measured costs and benefits in calories rather than in survival and reproduction (Gurven 2004), and Bourke (2014) calls for better fitness accounting in tests of Hamilton\'s rule.',
+      other:''},
   RA:{name:'"Game theory needs rational animals"',lec:'Why cooperate?',kind:'confusion',
       what:'Game theory applies because selection favours heritable strategies with higher payoffs, so populations come to behave as if they were optimising. No animal or bacterium has to calculate anything. This is an ultimate explanation, not a claim about the proximate mechanism.',
-      how:'Self-explanation. In two sentences, explain how bacteria with no brains can still reach an evolutionarily stable strategy. Then place your answer on Tinbergen\'s proximate–ultimate distinction.'},
+      how:'Self-explanation. In two sentences, explain how bacteria with no brains can still reach an evolutionarily stable strategy. Then place your answer on Tinbergen\'s proximate–ultimate distinction.',
+      company:'Reviewing Maynard Smith\'s book on evolutionary game theory in 1983, Mark Ridley noted that critics, especially philosophers and journalists, took biologists\' language to mean that animals consciously calculate.',
+      other:'If you met game theory in economics, you were taught a version that does assume rational players. Evolutionary game theory drops that assumption: selection does the optimising.'},
   SA:{name:'When partner control works',lec:'Why be partners?',kind:'reasoning',
       what:'Sanctions and reciprocity each work only under particular conditions. Sanctions need a host that can tell partners apart and supply or starve each one separately; reciprocity needs repeated interactions and help that depends on past behaviour. One condition alone is not enough.',
-      how:'Faded worked example. List the conditions for sanctions and for reciprocity, check each one against a new system (gut microbes, cleaner fish), and only then decide which mechanism applies.'},
+      how:'Faded worked example. List the conditions for sanctions and for reciprocity, check each one against a new system (gut microbes, cleaner fish), and only then decide which mechanism applies.',
+      company:'Researchers still disagree about how common reciprocity is in nature, largely because it depends on how strictly it is defined (Carter 2014), and contested cases such as vampire-bat blood sharing still appear in textbooks.',
+      other:'Ecology courses often present mutualisms simply as good for both partners. This course asks a further question: what stops each partner from cheating?'},
   TE:{name:'Testing a hypothesis',lec:'The Science of Adaptation, applied to social evolution',kind:'reasoning',
       what:'A good test separates hypotheses: it needs a prediction the alternative does not make, many independent comparisons, and a measure of the outcome the hypothesis is about. Observations that both hypotheses predict, or a single counter-example, cannot settle it.',
-      how:'Plausibility vs prediction drill. For each claim, write one observation that both hypotheses predict and one that only the target hypothesis predicts.'}
+      how:'Plausibility vs prediction drill. For each claim, write one observation that both hypotheses predict and one that only the target hypothesis predicts.',
+      company:'Before Felsenstein (1985), comparative studies routinely treated species as independent data points, and a 2025 review finds that comparative genomics often still does. Correcting for shared ancestry can reverse published conclusions (Dewar, Belcher and West 2025).',
+      other:''}
 };
 const KIND = {intuition:'A deep-rooted intuition', confusion:'Two ideas confused', reasoning:'A reasoning step missed'};
 const KEYS = Object.keys(MC);
@@ -333,7 +430,9 @@ function report(){
   const stray=log.filter(x=>!x.ok&&!byId[x.id].fact&&!byId[x.id].o[x.choice][1]).map(x=>byId[x.id]);
   const card=(m,cls,lab)=>`<div class="mc"><h3>${esc(MC[m].name)} <span class="tag ${cls}">${lab}</span></h3>
     <p class="ev">${esc(KIND[MC[m].kind])} · revisit <b>${esc(MC[m].lec)}</b>${ev(m).length?` · you chose ${esc(ev(m).slice(0,2).join(' and '))}`:''}</p>
-    <p>${esc(MC[m].what)}</p><div class="how"><b>How to revise it.</b> ${esc(MC[m].how)}</div></div>`;
+    <p>${esc(MC[m].what)}</p><div class="how"><b>How to revise it.</b> ${esc(MC[m].how)}</div>
+    ${MC[m].company?`<p class="co"><b>You're in good company.</b> ${esc(MC[m].company)}</p>`:''}
+    ${MC[m].other?`<p class="co"><b>If you were taught it differently.</b> ${esc(MC[m].other)}</p>`:''}</div>`;
   const target=[...likely,...check];
   $('stage').innerHTML = `<div class="report">
    <h2>${target.length?'Your sticking points':'No consistent misunderstandings found'}</h2>
@@ -395,6 +494,7 @@ document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{ SIM.speed=+
 function start(){ clearTimeout(timer); pending=null; S=fresh(); ask(); }
 
 document.querySelectorAll('[data-persona]').forEach(b=>b.onclick=()=>{ $('simpause').disabled=false; simulate(b.dataset.persona); $('simbar').scrollIntoView({behavior:'smooth',block:'start'}); });
+
 $('stage').dataset.first='0';
 start();
 }
