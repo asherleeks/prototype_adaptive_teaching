@@ -88,8 +88,8 @@ footer{color:var(--mute);font-size:14px}
   <h1>Write a question that catches a misunderstanding</h1>
   <p>Write a multiple-choice question for a classmate. Each wrong answer should be a mistake you think someone in the class might make, or one you once made yourself. For each one, say why someone would choose it. Then compare your reasoning with the course's account of that misunderstanding.</p>
   <div class="modes" role="group" aria-label="How to name each misunderstanding"><span>Start by naming each misunderstanding by</span>
-    <button class="chip" data-mode="list" aria-pressed="true">choosing from the course list</button>
-    <button class="chip" data-mode="own" aria-pressed="false">describing it in your own words first</button></div>
+    <button class="chip" data-mode="own" aria-pressed="true">describing it in your own words first</button>
+    <button class="chip" data-mode="list" aria-pressed="false">choosing from the course list</button></div>
   <div class="demo"><span>For reviewers: watch a simulated student</span>
     <button class="chip" data-persona="careful">A careful writer</button>
     <button class="chip" data-persona="repeat">Leans on one idea</button>
@@ -98,7 +98,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="simbar" id="simbar" hidden role="region" aria-label="Simulation controls">
   <span><b id="simwho"></b> <small id="simstat"></small></span>
   <span class="ctl"><button id="simpause">Pause</button><button id="simstep">Next step</button>
-    <small>Speed</small><button data-speed="1.6">Slow</button><button data-speed="1" aria-pressed="true">Normal</button><button data-speed="0.4">Fast</button>
+    <small>Speed</small><button data-speed="2.6">Slow</button><button data-speed="1.6" aria-pressed="true">Normal</button><button data-speed="1">Fast</button>
     <button id="simstop">Stop</button></span>
 </div>
 
@@ -169,6 +169,11 @@ const MC = {
       company:'Researchers still disagree about how common reciprocity is in nature, largely because it depends on how strictly it is defined (Carter 2014).',
       follow:'What would a host or partner need to be able to do for sanctions to work in your example?',
       kw:['sanction','punish','control','police','host','partner','enforce','reward']},
+  PU:{name:'A "how" answer to a "why" question',
+      what:'Tinbergen separated four questions about behaviour. Mechanism and development ask how an animal does something (proximate); function and evolutionary history ask why it evolved (ultimate). "Because it likes to" or "because a hormone makes it" answers a how-question. Both kinds of answer are needed, but neither replaces the other.',
+      company:'Undergraduates often blend proximate and ultimate explanations unless questions are framed to separate them (Lira, Holder and Gardner), and Scott-Phillips, Dickins and West (2011) argue that the two are conflated in parts of the research literature on human behaviour too.',
+      follow:'Write one "how" answer and one "why" answer to the question in your stem.',
+      kw:['like','likes','enjoy','feel','feels','want','hormone','instinct','mechanism','habit','fun','cute','comfortable','how it','what it does','proximate','motivat','because it is nice']},
   TE:{name:'Testing a hypothesis',
       what:'A good test separates hypotheses: it needs a prediction the alternative does not make, many independent comparisons, and a measure of the outcome the hypothesis is about. Observations both hypotheses predict, or a single counter-example, cannot settle it.',
       company:'Before Felsenstein (1985), comparative studies routinely treated species as independent data points, and a 2025 review finds that comparative genomics often still does.',
@@ -176,13 +181,13 @@ const MC = {
       kw:['test','evidence','prediction','predict','observation','counter-example','one example','comparison','data','independent','prove']}
 };
 const KEYS=Object.keys(MC), NONE='', NEW='new';
-let MODE='list';
+let MODE='own';
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function buildWAs(){
   $('s2hint').textContent = MODE==='list'
     ? 'For each wrong answer, choose the misunderstanding it targets from the course list, and say why someone would choose it.'
-    : 'For each wrong answer, describe in your own words the misunderstanding behind it, and why someone would choose it. Then look for a match in the course list.';
+    : 'For each wrong answer, describe in your own words the misunderstanding behind it, and why someone would choose it. As you type, the page suggests the closest matches from the course list. Putting it in your own words first is the best practice.';
   $('was').innerHTML=[0,1,2,3].map(i=>`<div class="wa" id="wa${i}">
     <h3><span class="lab">Wrong answer ${'abcd'[i]}</span></h3>
     <label class="f" for="t${i}">The wrong answer</label><input type="text" id="t${i}">
@@ -193,6 +198,7 @@ function buildWAs(){
          <div class="matches" id="mt${i}"><button class="ghost small" data-find="${i}">Find a match in the course list</button></div>`}
   </div>`).join('');
   document.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>findMatches(+b.dataset.find));
+  if(MODE==='own') [0,1,2,3].forEach(i=>['o','y'].forEach(p=>{ let tmr; $(p+i).addEventListener('input',e=>{ if(!e.isTrusted) return; clearTimeout(tmr); tmr=setTimeout(()=>{ if(chosen[i]===undefined && ($('o'+i).value+$('y'+i).value).trim().length>10) findMatches(i); },500); }); }));
 }
 
 const chosen={};
@@ -216,8 +222,8 @@ function compare(){
     const L='abcd'[w.i];
     if(!w.t) return '';
     const yours=`<p class="yours">Your reason: ${w.y?esc(w.y):'<i>none given</i>'}${w.own?` · your name for it: "${esc(w.own)}"`:''}</p>`;
-    if(!w.k && !w.y) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>No misunderstanding behind it.</b> A wrong answer that nobody would choose for a reason is a throwaway: it makes the question easier without testing anything. What mistake could a classmate actually make here?</div></div>`;
-    if(!w.k || w.k===NEW) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>Not on the course list.</b> Either you've spotted a misunderstanding the list doesn't have yet, or this answer targets something other than you think. Reread your reason: is it a misunderstanding of the biology, or a gap in a fact?</div>
+    if(!w.k && !w.y) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>A good start.</b> This answer is clearly wrong, which is what you want. To make it work harder, think of a reason a classmate might choose it: what would they need to believe? Once it has a reason behind it, anyone who picks it tells you something. Most first drafts have an answer like this, and it's one of the easiest things to improve.</div></div>`;
+    if(!w.k || w.k===NEW) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>Possibly something new.</b> This doesn't match anything on the course list, which may mean you've noticed a misunderstanding we haven't listed yet. It's worth asking whether it's a misunderstanding of the biology or a gap in a fact: both are useful to spot. If you think it's new, flag it below; student suggestions are how the list grows.</div>
       <label class="note"><input type="checkbox" data-flag="${w.i}"> Suggest this to the teaching team as a possible new misunderstanding</label></div>`;
     const m=MC[w.k];
     return `<div class="fb"><h3>(${L}) ${esc(w.t)} <span class="tag">${esc(m.name)}</span></h3>${yours}
@@ -236,11 +242,15 @@ function compare(){
   const throw_=items.filter(w=>w.t&&!w.k&&!w.y).length, novel=items.filter(w=>w.t&&(w.k===NEW||(!w.k&&w.y))).length;
   const unused=KEYS.filter(k=>!uniq.includes(k));
   const pts=[];
-  pts.push(`Your question tests <b>${uniq.length} different misunderstanding${uniq.length===1?'':'s'}</b>${uniq.length?': '+uniq.map(k=>esc(MC[k].name)).join('; '):''}.`);
-  dups.forEach(k=>pts.push(`Two wrong answers target <b>${esc(MC[k].name)}</b>. A classmate who sees past it will rule out both at once, so the question learns less. Could one of them target something else, such as ${esc(MC[unused[0]]?.name||'another idea')}?`));
-  if(throw_) pts.push(`${throw_} wrong answer${throw_>1?'s have':' has'} no reason behind ${throw_>1?'them':'it'}. Replace ${throw_>1?'them':'it'} with a mistake someone could really make.`);
-  if(novel) pts.push(`${novel} wrong answer${novel>1?'s':''} didn't match the course list. These are worth a second look: some of the best additions to the list come from students.`);
-  if(uniq.length>=3&&!dups.length&&!throw_) pts.push('Every wrong answer earns its place: a classmate who picks one tells you which idea to revisit.');
+  pts.push(uniq.length
+    ? `Your question tests <b>${uniq.length} different misunderstanding${uniq.length===1?'':'s'}</b>: ${uniq.map(k=>esc(MC[k].name)).join('; ')}. Each one gives a classmate a reason to pause and think.`
+    : 'You\u2019ve written a full question, which is the hardest step.');
+  dups.forEach(k=>pts.push(`Two of your wrong answers target <b>${esc(MC[k].name)}</b>, which shows you know that idea well. To learn more from each classmate who answers, you could aim one of them at a different idea${unused.length?`, such as ${esc(MC[unused[0]].name)}`:''}.`));
+  if(throw_) pts.push(`${throw_===1?'One wrong answer doesn\u2019t':`${throw_} wrong answers don\u2019t`} have a reason behind ${throw_>1?'them':'it'} yet. Giving ${throw_>1?'them':'it'} one would turn ${throw_>1?'them':'it'} into another probe.`);
+  if(novel) pts.push(`${novel===1?'One wrong answer':`${novel} wrong answers`} didn\u2019t match the course list. That\u2019s worth a second look: some of the best additions to the list come from students.`);
+  pts.push(uniq.length>=3&&!dups.length&&!throw_
+    ? 'Every wrong answer earns its place: a classmate who picks one tells you which idea to revisit. A strong question.'
+    : 'Questions don\u2019t have to be perfect. Every one you write sharpens your own understanding, and the next will be sharper still.');
   $('summary').innerHTML=`<h3>Your question as a diagnostic</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`;
   $('other').textContent = MODE==='list' ? 'Now name them in your own words' : 'Now check them against the course list';
   $('s3').hidden=false;
@@ -248,9 +258,9 @@ function compare(){
 function rate(i,r){
   document.querySelectorAll(`[data-rate="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
   const n=$('rn'+i); n.hidden=false;
-  n.textContent = r==='Same idea' ? 'Good: you can see why the mistake is tempting. Use the follow-up to check you can also explain the right idea.'
-    : r==='Partly' ? 'Which part did your reason miss? Add it to your reason in your own words before you answer the follow-up.'
-    : 'Then your wrong answer may target a different misunderstanding from the one you named. Try naming it again, or mark it as new.';
+  n.textContent = r==='Same idea' ? 'Nicely done: you\u2019ve pinned down why the mistake is tempting. The follow-up checks the other half: can you explain the right idea? That\u2019s what makes this wrong answer a strong one.'
+    : r==='Partly' ? 'You\u2019ve caught part of it. Which bit of the course\u2019s account did your reason leave out? Adding it in your own words will sharpen this answer, and the next question you write.'
+    : 'That\u2019s worth noticing, and spotting it is half the skill. Your wrong answer may target a different misunderstanding from the one you named: try describing it again, or mark it as new.';
 }
 function reset(){ Object.keys(chosen).forEach(k=>delete chosen[k]); ['stem','key','keywhy'].forEach(id=>$(id).value=''); $('lec').selectedIndex=0; buildWAs(); $('s3').hidden=true; $('fbs').innerHTML=''; }
 function setMode(m,keep){ const prev=MODE, saved=[0,1,2,3].map(i=>({t:$('t'+i)?.value||'',y:$('y'+i)?.value||'',o:$('o'+i)?.value||'',k:tagOf(i)}));
@@ -283,7 +293,7 @@ const P = {
   wa:[['Because the group needs a lookout to survive','Groups with sentinels survive better, so it must be for the group.','GS','group benefit','Same idea',''],
       ['Because meerkats guard for the good of their species','The species does better if meerkats keep watch.','GS','helping the species','Partly',''],
       ['Because sentinels work out that guarding will be repaid','They must have figured out it pays to take turns.','RA','they plan it','Partly','By selection: strategies that paid more became common.'],
-      ['Because meerkats like standing on mounds','','', '', '', '']]},
+      ['Because meerkats like standing on mounds','People often say what an animal enjoys doing instead of why the behaviour evolved.','PU','saying what it likes instead of why it evolved','Same idea','How: sentinels climb a mound once they have fed. Why: guarding pays the sentinel itself, because it is safer and sees predators first.']]},
  novel:{who:'Finds something new', lec:2,
   stem:'Why do some cleaner fish cheat by biting their clients instead of eating parasites?',
   key:'Biting pays when the client cannot punish the cleaner or switch to another one',
@@ -293,7 +303,7 @@ const P = {
       ['Because cleaner fish are too simple to plan cooperation','Small fish seem unable to work out a strategy.','RA','fish cannot plan ahead','Same idea','Selection on heritable rules for when to bite leads to stable strategies without planning.'],
       ['Because biting harms the reef, so it is selected against','People think evolution is for the good of the reef.','GS','for the good of the reef','Same idea','Group benefit predicts biting everywhere is rare; partner control predicts biting where clients cannot punish.']]}
 };
-let SIM={speed:1,paused:false,token:0,stepOne:false}, stepWake=null;
+let SIM={speed:1.6,paused:false,token:0,stepOne:false}, stepWake=null;
 function checkpoint(){ if(SIM.stepOne){ SIM.stepOne=false; setPaused(true); } }
 function setPaused(p){ SIM.paused=p; $('simpause').textContent=p?'Resume':'Pause'; $('simstat').textContent=p?'· paused':''; }
 function wait(ms){ const tok=SIM.token; return new Promise((res,rej)=>{ let left=ms*SIM.speed;
