@@ -23,6 +23,13 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--hon);outline
 .band{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.sitenav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px max(4vw,16px);border-bottom:1px solid #C9D3DC;font:15px/1.4 Caladea,Cambria,Georgia,serif;font-style:italic;background:#fff}
+.sitenav a{color:#2F6690;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.sitenav a:hover{border-bottom-color:#C9D3DC}
+.sitenav a[aria-current=page]{color:#0B2545;border-bottom-color:#3D1A63}
+.sitenav span{color:#8A96A3;padding:4px 0}
+</style>
 </head>
 <body>
 
@@ -37,6 +44,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 .note{font-size:13px;color:var(--mute)}
 </style>
 <div class="mast" aria-hidden="false"><span class="m-course">BIOL 336 · Evolution</span></div>
+<nav class="sitenav" aria-label="Demos"><a href="index.html" aria-current="page">Find your sticking points</a><a href="write.html">Write a question</a><a href="fisher.html">Many genes, one bell curve</a><span>Game theory: the Axelrod tournament (coming soon)</span></nav>
 <header class="band">
   <div>
     <h1>Find your sticking points: social evolution</h1>

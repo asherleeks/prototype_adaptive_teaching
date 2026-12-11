@@ -1,10 +1,17 @@
-# Prototype: adaptive diagnostic practice for an evolution course
+# Prototypes: active-learning tools for an evolution course
 
-A single-page, browser-only prototype of adaptive practice that diagnoses misconceptions. It was built for a third-year undergraduate evolution course at the University of British Columbia.
+Browser-only prototypes built for a third-year undergraduate evolution course at the University of British Columbia. The pages link to each other through a menu at the top.
+
+| Page | What it is |
+|---|---|
+| `index.html`, **Find your sticking points** | Adaptive practice that diagnoses misconceptions in social evolution (described below). |
+| `write.html`, **Write a question** | Students write a multiple-choice question whose wrong answers each target a misunderstanding, then compare their reasoning with the course's account of it. |
+| `fisher.html`, **Many genes, one bell curve** | A simulation of Fisher's (1918) argument: many loci plus environmental noise give a normal distribution, and the split into additive genetic and environmental variance predicts the parent–offspring resemblance. |
+| Game theory (coming soon) | A replay of Axelrod's tournament, a strategy builder and a class tournament. |
 
 **Try it:** open `index.html` in a browser. With GitHub Pages enabled, it is also at https://asherleeks.github.io/prototype_adaptive_teaching/.
 
-## What it does
+## Find your sticking points: what it does
 - **Adaptive questioning.** Students answer multiple-choice questions on social evolution (*Why be altruistic?*, *Why cooperate?*, *Why be partners?*). Every wrong option is tagged with a specific misconception, such as "for the good of the group" or treating relatedness as the share of the genome.
 - **Bayesian updating.** After each answer, the page updates the probability that the student holds each misconception, and shows it live on an "evidence board".
 - **Question choice.** The first eight questions sample every misconception. After that, each question is the unseen one that is most informative about the misconceptions the page is least sure of. The session stops when the evidence is clear, usually after 12–16 questions.
@@ -21,7 +28,7 @@ A single-page, browser-only prototype of adaptive practice that diagnoses miscon
 Everything runs in the browser. Nothing a student types or chooses is sent anywhere or stored.
 
 ## Status
-This is a prototype for a teaching-development proposal (2026–27). It has 24 questions on three lectures, adapted from the course's practice materials. The misconception tags, feedback and revision advice are drafts and have not yet been validated with students.
+These are prototypes for a teaching-development proposal (2026–27). The sticking-points page has 24 questions on three lectures, adapted from the course's practice materials. The misconception tags, feedback and revision advice are drafts and have not yet been validated with students.
 
 ## Author
 Asher Leeks, Department of Zoology, University of British Columbia. Drafted with Claude (Anthropic).

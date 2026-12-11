@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write a question: social evolution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Course lecture design: Cambria/Calibri equivalents, deep ocean ink, vermilion emphasis, purple section marker, thin rules, serif italic labels. */
+:root{color-scheme:light;--ink:#1E2A36;--head:#0B2545;--str:#2F6690;--mute:#5E6B78;--line:#C9D3DC;--em:#B84A00;--pur:#3D1A63;--tint:#eef3f7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17.5px/1.55 Carlito,Calibri,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caladea,Cambria,Georgia,serif;font-weight:400;color:var(--head);line-height:1.15;margin:0;text-wrap:balance}
+.lab,.chip,.tag{font-family:Caladea,Cambria,Georgia,serif;font-style:italic}
+button{font:inherit;min-height:44px;cursor:pointer;border-radius:2px}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--str);outline-offset:2px}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1080px;margin:0 auto}
+.mast{display:flex;align-items:center;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);font:15px/1.3 Caladea,Cambria,serif;font-style:italic;color:var(--pur)}
+.mast::after{content:"";display:inline-block;width:42px;height:6px;margin-left:10px;background:linear-gradient(90deg,var(--pur) 0 30%,transparent 30% 35%,var(--pur) 35% 65%,transparent 65% 70%,var(--pur) 70%)}
+header h1{font-size:clamp(26px,3.4vw,38px)}
+header p{margin:8px 0 0;color:var(--mute);max-width:64ch}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.demo>span{font-size:14px;color:var(--mute)}
+.chip{background:transparent;border:1px solid var(--line);color:var(--str);padding:6px 12px;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--head);color:var(--head)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.modes>span{font-size:14px;color:var(--mute)}
+.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:10px 16px;margin:0 auto;max-width:calc(1080px - 2*max(4vw,16px))}
+.simbar[hidden]{display:none}
+.simbar .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.simbar button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:6px 14px;font-size:15px}
+.simbar button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.simbar small{color:var(--mute)}
+section.step{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+section.step h2{font-size:24px;display:flex;gap:12px;align-items:baseline}
+section.step h2 .n{font-style:italic;color:var(--str);font-size:18px}
+.hint{color:var(--mute);font-size:15px;margin:4px 0 12px;max-width:70ch}
+label.f{display:block;font-size:15px;color:var(--mute);margin:12px 0 4px}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:16.5px;color:var(--ink);border:1px solid var(--line);padding:8px 10px;background:#fff;border-radius:0}
+textarea{min-height:64px;resize:vertical}
+.wa{border-left:2px solid var(--line);padding:4px 0 10px 16px;margin:18px 0}
+.wa h3{font-size:19px}
+.wa h3 .lab{color:var(--str);font-size:16px;margin-right:6px}
+.matches{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.matches>span{font-size:14.5px;color:var(--mute)}
+.matches button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:4px 12px;font-size:15px;min-height:38px}
+.matches button[aria-pressed=true]{border-color:var(--str);background:var(--tint)}
+.go{background:var(--head);color:#fff;border:0;padding:8px 20px;font-weight:700}
+.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);padding:8px 16px}
+.small{min-height:38px;padding:4px 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.fb{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:14px}
+.fb h3{font-size:20px;margin-bottom:4px}
+.fb .yours{font-size:15px;color:var(--mute)}
+.fb .course{border-left:2px solid var(--str);padding:2px 0 2px 12px;margin:10px 0}
+.fb .course b{font-family:Caladea,Cambria,serif;font-weight:400;font-style:italic;color:var(--str)}
+.fb .co{font-size:15px;color:var(--mute)}
+.fb .new{border-left:2px solid var(--em);padding:2px 0 2px 12px;margin:10px 0}
+.fb .new b{font-family:Caladea,Cambria,serif;font-weight:400;font-style:italic;color:var(--em)}
+.rate{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.rate>span{font-size:15px;color:var(--mute)}
+.rate button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:4px 12px;font-size:15px;min-height:38px}
+.rate button[aria-pressed=true]{border-color:var(--head);background:var(--tint);font-weight:700}
+.summary{border-top:1px solid var(--head);border-bottom:1px solid var(--line);padding:14px 0;margin-top:22px}
+.summary h3{font-size:22px;margin-bottom:6px}
+.summary li{margin:4px 0}
+.tag{color:var(--em);font-size:15px}
+.note{font-size:14px;color:var(--mute)}
+.demonote{font-size:14px;color:var(--mute);border-left:2px solid var(--pur);padding:2px 0 2px 10px;margin:14px 0}
+.demonote b{font-family:Caladea,Cambria,serif;font-weight:400;font-style:italic;color:var(--pur)}
+[hidden]{display:none!important}
+footer{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.sitenav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px max(4vw,16px);border-bottom:1px solid #C9D3DC;font:15px/1.4 Caladea,Cambria,Georgia,serif;font-style:italic;background:#fff}
+.sitenav a{color:#2F6690;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.sitenav a:hover{border-bottom-color:#C9D3DC}
+.sitenav a[aria-current=page]{color:#0B2545;border-bottom-color:#3D1A63}
+.sitenav span{color:#8A96A3;padding:4px 0}
+</style>
+</head>
+<body>
+<div class="mast">BIOL 336 · Evolution</div>
+<nav class="sitenav" aria-label="Demos"><a href="index.html">Find your sticking points</a><a href="write.html" aria-current="page">Write a question</a><a href="fisher.html">Many genes, one bell curve</a><span>Game theory: the Axelrod tournament (coming soon)</span></nav>
+<header class="band">
+  <h1>Write a question that catches a misunderstanding</h1>
+  <p>Write a multiple-choice question for a classmate. Each wrong answer should be a mistake you think someone in the class might make, or one you once made yourself. For each one, say why someone would choose it. Then compare your reasoning with the course's account of that misunderstanding.</p>
+  <div class="modes" role="group" aria-label="How to name each misunderstanding"><span>Start by naming each misunderstanding by</span>
+    <button class="chip" data-mode="list" aria-pressed="true">choosing from the course list</button>
+    <button class="chip" data-mode="own" aria-pressed="false">describing it in your own words first</button></div>
+  <div class="demo"><span>For reviewers: watch a simulated student</span>
+    <button class="chip" data-persona="careful">A careful writer</button>
+    <button class="chip" data-persona="repeat">Leans on one idea</button>
+    <button class="chip" data-persona="novel">Finds something new</button></div>
+</header>
+<div class="simbar" id="simbar" hidden role="region" aria-label="Simulation controls">
+  <span><b id="simwho"></b> <small id="simstat"></small></span>
+  <span class="ctl"><button id="simpause">Pause</button><button id="simstep">Next step</button>
+    <small>Speed</small><button data-speed="1.6">Slow</button><button data-speed="1" aria-pressed="true">Normal</button><button data-speed="0.4">Fast</button>
+    <button id="simstop">Stop</button></span>
+</div>
+
+<main class="band" id="main" style="padding-top:0">
+  <section class="step" id="s1">
+    <h2><span class="n">1</span> The question</h2>
+    <p class="hint">A good question can be answered before reading the options.</p>
+    <label class="f" for="lec">Lecture</label>
+    <select id="lec"><option>Why be altruistic?</option><option>Why cooperate?</option><option>Why be partners?</option></select>
+    <label class="f" for="stem">Your question</label>
+    <textarea id="stem" placeholder="e.g. Why can an allele for alarm calling spread?"></textarea>
+    <label class="f" for="key">The correct answer</label>
+    <input type="text" id="key">
+    <label class="f" for="keywhy">Why it is right</label>
+    <textarea id="keywhy"></textarea>
+  </section>
+
+  <section class="step" id="s2">
+    <h2><span class="n">2</span> The wrong answers</h2>
+    <p class="demonote" id="switched" hidden></p>
+    <p class="hint" id="s2hint"></p>
+    <div id="was"></div>
+  </section>
+
+  <div class="row"><button class="go" id="compare">Compare with the course</button><span class="note">Nothing you type is sent or stored: it stays in this browser.</span></div>
+
+  <section class="step" id="s3" hidden>
+    <h2><span class="n">3</span> How your reasoning compares</h2>
+    <p class="hint">For each wrong answer, read the course's account of the misunderstanding, say how close your explanation came, and answer the follow-up.</p>
+    <div id="fbs"></div>
+    <div class="summary" id="summary"></div>
+    <div class="row"><button class="go" id="other"></button><button class="ghost" id="again">Start again</button></div>
+  </section>
+
+  <p class="demonote"><b>About this prototype.</b> The page gives feedback without AI. It matches each wrong answer to the course's list of misunderstandings and asks the writer to compare their reasoning with it. It cannot judge whether the biology is correct. Students choose which way to start, then do it the other way round: the choice gets them started, and switching between the two is where most of the learning happens. In the course, a wrong answer that matches nothing would be flagged for the teaching team as a possible new misunderstanding. A planned post-lecture version has classmates answer each other's questions, so writers can see which wrong answers actually tempted people.</p>
+</main>
+<footer class="band">Prototype. The misunderstandings and examples are illustrative; nothing is marked or recorded.</footer>
+
+<script>
+const MC = {
+  GS:{name:'"For the good of the group"',
+      what:'Explaining a behaviour by its benefit to the group or species. Selection favours an allele by its effect on copies of itself: helping spreads when its cost to the helper is outweighed by benefits to others carrying copies (rB > C), not because the group or species does better.',
+      company:'Konrad Lorenz, a Nobel laureate, assumed behaviour evolved for the good of the species. More than half of 629 Japanese university students surveyed held this view, whether or not they had studied biology (Yamanoi et al. 2018).',
+      follow:'In your example, what observation would tell kin selection and "good of the group" apart?',
+      kw:['group','colony','species','hive','society','population','everyone','good of','greater good','ecosystem','community']},
+  RF:{name:'Relatedness as "share of the genome"',
+      what:'r is not the fraction of DNA two individuals share (any two people share over 99%). It measures how much more likely they are than random members of the population to share an allele by descent.',
+      company:'The anthropologist Sherwood Washburn argued that because all humans share over 99% of their genes, selection should favour helping everyone; Dawkins (1979) listed this among twelve misunderstandings of kin selection.',
+      follow:'Two strangers share over 99% of their DNA. In one sentence, why is their relatedness still about zero?',
+      kw:['share','shared','dna','genome','genes in common','related','relatedness','percent','%','similar','identical']},
+  KR:{name:'Kin selection vs reciprocity',
+      what:'Kin selection works through indirect fitness: copies of the allele in relatives. Reciprocity works through direct fitness: the helper is helped back later. They need different conditions: relatedness for one; repeated interactions and help that depends on past behaviour for the other.',
+      company:'West, El Mouden and Gardner (2011) list treating kin selection and reciprocity as rival explanations of altruism among sixteen common misconceptions in research on human cooperation.',
+      follow:'Is the benefit in your example direct (the helper is helped back) or indirect (relatives carry copies)? What condition does each route need?',
+      kw:['reciproc','in return','repaid','repay','pay back','paid back','returned','mix','confus','direct','indirect']},
+  CO:{name:'Forgetting the cost, or the currency',
+      what:'Costs and benefits in Hamilton\'s rule are measured in lifetime reproductive success, and the cost to the actor always counts. An argument that lists only benefits, or measures them in energy or nutrients, can\'t say whether helping is favoured.',
+      company:'Researchers find this hard too: studies of human food sharing have often measured costs and benefits in calories rather than survival and reproduction (Gurven 2004).',
+      follow:'In what currency should the benefit and cost be measured, and what cost has your example left out?',
+      kw:['cost','free','nothing to lose','currency','energy','calorie','food','ignor','sterile','no downside','cheap']},
+  RA:{name:'"Game theory needs rational animals"',
+      what:'Game theory applies because selection favours heritable strategies with higher payoffs, so populations come to behave as if they were optimising. No animal or bacterium has to calculate anything.',
+      company:'Reviewing Maynard Smith\'s book in 1983, Mark Ridley noted that critics, especially philosophers and journalists, took biologists\' game-theory language to mean animals consciously calculate.',
+      follow:'How could a population of animals with no foresight reach an evolutionarily stable strategy?',
+      kw:['calculat','plan','think','work out','worked','rational','decide','intend','brain','conscious','know','foresight','clever','too simple']},
+  SA:{name:'When partner control works',
+      what:'Sanctions and reciprocity each work only under particular conditions. Sanctions need a host that can tell partners apart and supply or starve each one separately; reciprocity needs repeated interactions and help that depends on past behaviour.',
+      company:'Researchers still disagree about how common reciprocity is in nature, largely because it depends on how strictly it is defined (Carter 2014).',
+      follow:'What would a host or partner need to be able to do for sanctions to work in your example?',
+      kw:['sanction','punish','control','police','host','partner','enforce','reward']},
+  TE:{name:'Testing a hypothesis',
+      what:'A good test separates hypotheses: it needs a prediction the alternative does not make, many independent comparisons, and a measure of the outcome the hypothesis is about. Observations both hypotheses predict, or a single counter-example, cannot settle it.',
+      company:'Before Felsenstein (1985), comparative studies routinely treated species as independent data points, and a 2025 review finds that comparative genomics often still does.',
+      follow:'Write one observation that both hypotheses predict, and one that only the target hypothesis predicts.',
+      kw:['test','evidence','prediction','predict','observation','counter-example','one example','comparison','data','independent','prove']}
+};
+const KEYS=Object.keys(MC), NONE='', NEW='new';
+let MODE='list';
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function buildWAs(){
+  $('s2hint').textContent = MODE==='list'
+    ? 'For each wrong answer, choose the misunderstanding it targets from the course list, and say why someone would choose it.'
+    : 'For each wrong answer, describe in your own words the misunderstanding behind it, and why someone would choose it. Then look for a match in the course list.';
+  $('was').innerHTML=[0,1,2,3].map(i=>`<div class="wa" id="wa${i}">
+    <h3><span class="lab">Wrong answer ${'abcd'[i]}</span></h3>
+    <label class="f" for="t${i}">The wrong answer</label><input type="text" id="t${i}">
+    <label class="f" for="y${i}">Why might someone choose it? (A mistake you think others make, or one you once made.)</label><textarea id="y${i}"></textarea>
+    ${MODE==='list'
+      ? `<label class="f" for="m${i}">The misunderstanding it targets</label><select id="m${i}"><option value="">Choose…</option>${KEYS.map(k=>`<option value="${k}">${esc(MC[k].name)}</option>`).join('')}<option value="new">Something not on this list</option></select>`
+      : `<label class="f" for="o${i}">The misunderstanding, in your own words</label><input type="text" id="o${i}" placeholder="e.g. thinking animals help because it benefits the species">
+         <div class="matches" id="mt${i}"><button class="ghost small" data-find="${i}">Find a match in the course list</button></div>`}
+  </div>`).join('');
+  document.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>findMatches(+b.dataset.find));
+}
+
+const chosen={};
+function score(text,k){ const t=text.toLowerCase(); return MC[k].kw.reduce((s,w)=>s+(t.includes(w)?1:0),0); }
+function findMatches(i){
+  const text=$('o'+i).value+' '+$('y'+i).value;
+  const ranked=KEYS.map(k=>[k,score(text,k)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+  chosen[i]=undefined;
+  $('mt'+i).innerHTML = `<span>${ranked.length?'Closest in the course list:':'Nothing in the course list looks close.'}</span>`
+    + ranked.map(([k])=>`<button data-pick="${i}" data-k="${k}" aria-pressed="false">${esc(MC[k].name)}</button>`).join('')
+    + `<button data-pick="${i}" data-k="new" aria-pressed="false">${ranked.length?'None of these: it\'s new':'Mark it as new'}</button>`;
+  $('mt'+i).querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(i,b.dataset.k));
+  return ranked.map(x=>x[0]);
+}
+function pick(i,k){ chosen[i]=k; $('mt'+i).querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); }
+function tagOf(i){ return MODE==='list' ? $('m'+i).value : (chosen[i]||''); }
+
+function compare(){
+  const items=[0,1,2,3].map(i=>({i,t:$('t'+i).value.trim(),y:$('y'+i).value.trim(),own:MODE==='own'?$('o'+i).value.trim():'',k:tagOf(i)}));
+  $('fbs').innerHTML=items.map(w=>{
+    const L='abcd'[w.i];
+    if(!w.t) return '';
+    const yours=`<p class="yours">Your reason: ${w.y?esc(w.y):'<i>none given</i>'}${w.own?` · your name for it: "${esc(w.own)}"`:''}</p>`;
+    if(!w.k && !w.y) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>No misunderstanding behind it.</b> A wrong answer that nobody would choose for a reason is a throwaway: it makes the question easier without testing anything. What mistake could a classmate actually make here?</div></div>`;
+    if(!w.k || w.k===NEW) return `<div class="fb"><h3>(${L}) ${esc(w.t)}</h3>${yours}<div class="new"><b>Not on the course list.</b> Either you've spotted a misunderstanding the list doesn't have yet, or this answer targets something other than you think. Reread your reason: is it a misunderstanding of the biology, or a gap in a fact?</div>
+      <label class="note"><input type="checkbox" data-flag="${w.i}"> Suggest this to the teaching team as a possible new misunderstanding</label></div>`;
+    const m=MC[w.k];
+    return `<div class="fb"><h3>(${L}) ${esc(w.t)} <span class="tag">${esc(m.name)}</span></h3>${yours}
+      <div class="course"><b>The course's account.</b> ${esc(m.what)}</div>
+      <p class="co"><i>You're in good company:</i> ${esc(m.company)}</p>
+      <div class="rate" role="group" aria-label="How close was your explanation"><span>How close was your reason to this account?</span>
+        ${['Same idea','Partly','A different idea'].map(r=>`<button data-rate="${w.i}" data-r="${r}" aria-pressed="false">${r}</button>`).join('')}</div>
+      <p class="note" id="rn${w.i}" hidden></p>
+      <label class="f" for="fu${w.i}">Follow-up: ${esc(m.follow)}</label><textarea id="fu${w.i}"></textarea></div>`;
+  }).join('');
+  document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>rate(+b.dataset.rate,b.dataset.r));
+  // summary
+  const tagged=items.filter(w=>w.t&&w.k&&w.k!==NEW).map(w=>w.k);
+  const uniq=[...new Set(tagged)];
+  const dups=uniq.filter(k=>tagged.filter(x=>x===k).length>1);
+  const throw_=items.filter(w=>w.t&&!w.k&&!w.y).length, novel=items.filter(w=>w.t&&(w.k===NEW||(!w.k&&w.y))).length;
+  const unused=KEYS.filter(k=>!uniq.includes(k));
+  const pts=[];
+  pts.push(`Your question tests <b>${uniq.length} different misunderstanding${uniq.length===1?'':'s'}</b>${uniq.length?': '+uniq.map(k=>esc(MC[k].name)).join('; '):''}.`);
+  dups.forEach(k=>pts.push(`Two wrong answers target <b>${esc(MC[k].name)}</b>. A classmate who sees past it will rule out both at once, so the question learns less. Could one of them target something else, such as ${esc(MC[unused[0]]?.name||'another idea')}?`));
+  if(throw_) pts.push(`${throw_} wrong answer${throw_>1?'s have':' has'} no reason behind ${throw_>1?'them':'it'}. Replace ${throw_>1?'them':'it'} with a mistake someone could really make.`);
+  if(novel) pts.push(`${novel} wrong answer${novel>1?'s':''} didn't match the course list. These are worth a second look: some of the best additions to the list come from students.`);
+  if(uniq.length>=3&&!dups.length&&!throw_) pts.push('Every wrong answer earns its place: a classmate who picks one tells you which idea to revisit.');
+  $('summary').innerHTML=`<h3>Your question as a diagnostic</h3><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+  $('other').textContent = MODE==='list' ? 'Now name them in your own words' : 'Now check them against the course list';
+  $('s3').hidden=false;
+}
+function rate(i,r){
+  document.querySelectorAll(`[data-rate="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+  const n=$('rn'+i); n.hidden=false;
+  n.textContent = r==='Same idea' ? 'Good: you can see why the mistake is tempting. Use the follow-up to check you can also explain the right idea.'
+    : r==='Partly' ? 'Which part did your reason miss? Add it to your reason in your own words before you answer the follow-up.'
+    : 'Then your wrong answer may target a different misunderstanding from the one you named. Try naming it again, or mark it as new.';
+}
+function reset(){ Object.keys(chosen).forEach(k=>delete chosen[k]); ['stem','key','keywhy'].forEach(id=>$(id).value=''); $('lec').selectedIndex=0; buildWAs(); $('s3').hidden=true; $('fbs').innerHTML=''; }
+function setMode(m,keep){ const prev=MODE, saved=[0,1,2,3].map(i=>({t:$('t'+i)?.value||'',y:$('y'+i)?.value||'',o:$('o'+i)?.value||'',k:tagOf(i)}));
+  MODE=m; document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  Object.keys(chosen).forEach(k=>delete chosen[k]); buildWAs(); $('s3').hidden=true; $('switched').hidden=true;
+  if(keep){ saved.forEach((v,i)=>{ $('t'+i).value=v.t; $('y'+i).value=v.y;
+      if(prev==='own'&&v.o) $('y'+i).value=v.y+(v.y?' ':'')+'(My name for it: '+v.o+'.)'; });
+    $('switched').hidden=false;
+    $('switched').innerHTML = m==='own'
+      ? '<b>Now the other way round.</b> Your question and wrong answers are kept. This time, describe each misunderstanding in your own words before looking at the list, then see whether your description finds the same entry you chose before.'
+      : '<b>Now the other way round.</b> Your question and wrong answers are kept, with your own names for them. This time, read the full course list and choose the entry that fits each wrong answer best. Does it match what you wrote?';
+    $('s2').scrollIntoView({block:'start',behavior:'smooth'}); } }
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{ stopSim(); setMode(b.dataset.mode); });
+$('compare').onclick=compare; $('other').onclick=()=>setMode(MODE==='list'?'own':'list',true); $('again').onclick=()=>{ stopSim(); reset(); window.scrollTo({top:0}); };
+
+/* ---------- simulated students ---------- */
+const P = {
+ careful:{who:'A careful writer', lec:0,
+  stem:'A worker honeybee stings an intruder and dies. Why can an allele for this behaviour spread?',
+  key:'Copies of the allele in the colony\'s future queens and males outweigh the loss of the worker',
+  keywhy:'Workers are sterile, so they pass on the allele through relatives. Dying costs little in future offspring and protects many copies.',
+  wa:[['Because colonies whose workers sting outcompete colonies whose workers do not','I used to think of the hive as the thing that benefits, and it still feels natural.','GS','thinking the colony is what benefits','Same idea','Kin selection predicts more stinging when the defended brood are full sisters; group benefit predicts no effect of relatedness.'],
+      ['Because the worker shares most of its genes with every bee in the hive','People remember that bees are very closely related and slip into thinking about the share of genes.','RF','relatedness as the share of genes in common','Same idea','Because r compares them with the population average, and strangers are no more alike than average.'],
+      ['Because sisters she defends will defend her in return later','Kin help and paying back both explain helping, so they are easy to mix up.','KR','mixing up reciprocity with helping kin','Same idea','Indirect: the defended sisters carry copies. It needs relatedness, not repeated meetings.'],
+      ['Because stinging costs a sterile worker nothing','Sterile workers seem to have nothing to lose, so the cost looks like zero.','CO','ignoring the cost because workers are sterile','Partly','Lifetime reproductive success, counted through relatives: she loses all the help she would have given later.']]},
+ repeat:{who:'Leans on one idea', lec:1,
+  stem:'Why do meerkat sentinels keep watch while the rest of the group forages?',
+  key:'Sentinels have usually fed already and are safer on watch, so guarding pays them directly',
+  keywhy:'Studies found sentinels go up after feeding and are first to reach cover.',
+  wa:[['Because the group needs a lookout to survive','Groups with sentinels survive better, so it must be for the group.','GS','group benefit','Same idea',''],
+      ['Because meerkats guard for the good of their species','The species does better if meerkats keep watch.','GS','helping the species','Partly',''],
+      ['Because sentinels work out that guarding will be repaid','They must have figured out it pays to take turns.','RA','they plan it','Partly','By selection: strategies that paid more became common.'],
+      ['Because meerkats like standing on mounds','','', '', '', '']]},
+ novel:{who:'Finds something new', lec:2,
+  stem:'Why do some cleaner fish cheat by biting their clients instead of eating parasites?',
+  key:'Biting pays when the client cannot punish the cleaner or switch to another one',
+  keywhy:'Clients chase cheating cleaners or swim off to another station, so cheating only pays where they can\'t.',
+  wa:[['Because cleaner fish are related to their clients','Lots of people think helping always means relatives are involved, and get relatedness wrong.','RF','thinking cleaners and clients are related','Partly','Different species share no recent ancestry, so relatedness through descent is zero.'],
+      ['Because cheating is a learned habit, so selection cannot act on it','Many people think anything learned is not inherited, so evolution cannot explain it.','new','learned behaviour cannot evolve','',''],
+      ['Because cleaner fish are too simple to plan cooperation','Small fish seem unable to work out a strategy.','RA','fish cannot plan ahead','Same idea','Selection on heritable rules for when to bite leads to stable strategies without planning.'],
+      ['Because biting harms the reef, so it is selected against','People think evolution is for the good of the reef.','GS','for the good of the reef','Same idea','Group benefit predicts biting everywhere is rare; partner control predicts biting where clients cannot punish.']]}
+};
+let SIM={speed:1,paused:false,token:0,stepOne:false}, stepWake=null;
+function checkpoint(){ if(SIM.stepOne){ SIM.stepOne=false; setPaused(true); } }
+function setPaused(p){ SIM.paused=p; $('simpause').textContent=p?'Resume':'Pause'; $('simstat').textContent=p?'· paused':''; }
+function wait(ms){ const tok=SIM.token; return new Promise((res,rej)=>{ let left=ms*SIM.speed;
+  const tick=()=>{ if(tok!==SIM.token) return rej('stop'); if(SIM.paused){ stepWake=()=>{stepWake=null;res();}; return; } if(left<=0) return res(); left-=100; setTimeout(tick,100); }; tick(); }); }
+async function type(el,text){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus(); el.value='';
+  const n=Math.max(1,Math.ceil(text.length/6)); for(let i=0;i<text.length;i+=n){ el.value=text.slice(0,i+n); await wait(90); } el.value=text; checkpoint(); await wait(300); }
+function stopSim(){ SIM.token++; setPaused(false); $('simbar').hidden=true; document.querySelectorAll('[data-persona]').forEach(b=>b.setAttribute('aria-pressed','false')); }
+async function simulate(name){
+  stopSim(); const tok=SIM.token, p=P[name]; reset();
+  $('simbar').hidden=false; $('simwho').textContent='Simulated student: '+p.who; $('simstat').textContent='· '+(MODE==='list'?'choosing from the list':'naming in own words');
+  document.querySelectorAll('[data-persona]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.persona===name));
+  try{
+    $('lec').selectedIndex=p.lec; await wait(400);
+    await type($('stem'),p.stem); await type($('key'),p.key); await type($('keywhy'),p.keywhy);
+    for(let i=0;i<4;i++){ const [t,y,k,own]=p.wa[i];
+      await type($('t'+i),t); if(y) await type($('y'+i),y);
+      if(MODE==='list'){ $('m'+i).value=k; $('m'+i).scrollIntoView({block:'center',behavior:'smooth'}); checkpoint(); await wait(700); }
+      else if(own){ await type($('o'+i),own); const r=findMatches(i); await wait(900); pick(i, k==='new' ? 'new' : (r.includes(k) ? k : (r[0]||'new'))); checkpoint(); await wait(700); }
+    }
+    await wait(500); compare(); $('s3').scrollIntoView({block:'start',behavior:'smooth'}); checkpoint(); await wait(1600);
+    for(let i=0;i<4;i++){ const [, , , , r, fu]=p.wa[i];
+      if(r && document.querySelector(`[data-rate="${i}"]`)){ const b=document.querySelector(`[data-rate="${i}"][data-r="${r}"]`); b.scrollIntoView({block:'center',behavior:'smooth'}); await wait(700); b.click(); checkpoint(); await wait(900); if(fu) await type($('fu'+i),fu); }
+      else if(document.querySelector(`[data-flag="${i}"]`)){ const c=document.querySelector(`[data-flag="${i}"]`); c.scrollIntoView({block:'center',behavior:'smooth'}); await wait(900); c.checked=true; checkpoint(); await wait(700); }
+    }
+    $('summary').scrollIntoView({block:'center',behavior:'smooth'}); await wait(2600);
+    // second pass, the other way round
+    $('other').scrollIntoView({block:'center',behavior:'smooth'}); await wait(800); $('other').click(); checkpoint(); await wait(2000);
+    $('simstat').textContent='· second pass: '+(MODE==='list'?'choosing from the list':'naming in own words');
+    for(let i=0;i<4;i++){ const [, , k, own]=p.wa[i];
+      if(MODE==='list'){ if(k){ $('m'+i).value=k; $('m'+i).scrollIntoView({block:'center',behavior:'smooth'}); checkpoint(); await wait(700); } }
+      else if(own){ await type($('o'+i),own); const r=findMatches(i); await wait(900); pick(i, k==='new' ? 'new' : (r.includes(k) ? k : (r[0]||'new'))); checkpoint(); await wait(700); }
+    }
+    await wait(500); compare(); $('summary').scrollIntoView({block:'center',behavior:'smooth'}); $('simstat').textContent='· finished';
+  }catch(e){ if(e!=='stop') throw e; }
+}
+document.querySelectorAll('[data-persona]').forEach(b=>b.onclick=()=>simulate(b.dataset.persona));
+$('simpause').onclick=()=>{ setPaused(!SIM.paused); if(!SIM.paused&&stepWake) stepWake(); };
+$('simstep').onclick=()=>{ if(!SIM.paused){ setPaused(true); return; } SIM.stepOne=true; setPaused(false); $('simstat').textContent='· stepping'; if(stepWake){ const f=stepWake; f(); } };
+$('simstop').onclick=()=>{ stopSim(); };
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{ SIM.speed=+b.dataset.speed; document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+buildWAs();
+</script>
+</body>
+</html>
