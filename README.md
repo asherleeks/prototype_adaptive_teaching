@@ -7,7 +7,7 @@ Browser-only prototypes built for a third-year undergraduate evolution course at
 | `index.html`, **Find your sticking points** | Adaptive practice that diagnoses misconceptions in social evolution (described below). |
 | `write.html`, **Write a question** | Students write a multiple-choice question whose wrong answers each target a misunderstanding, then compare their reasoning with the course's account of it. |
 | `fisher.html`, **Many genes, one bell curve** | A simulation of Fisher's (1918) argument: many loci plus environmental noise give a normal distribution, and the split into additive genetic and environmental variance predicts the parent–offspring resemblance. |
-| Game theory (coming soon) | A replay of Axelrod's tournament, a strategy builder and a class tournament. |
+| `game.html`, **Game theory: the Axelrod tournament** | A replay of Axelrod's (1980) first tournament with sticklebacks inspecting a pike (after Milinski 1987); a no-code strategy builder with a tit-for-two-tats warm-up; a class tournament from pasted strategy codes, with a racing leaderboard, a head-to-head grid and re-ranking against subsets of opponents; and evolution, both from the tournament's strategies and from random strategies. |
 
 **Try it:** open `index.html` in a browser. With GitHub Pages enabled, it is also at https://asherleeks.github.io/prototype_adaptive_teaching/.
 
