@@ -139,8 +139,11 @@ footer{color:var(--mute);font-size:14px}
 <main class="band" style="padding-top:0">
   <section class="pane" id="t1980" role="tabpanel">
     <p class="hint">Replay Axelrod's first tournament: 14 entries plus a strategy that plays at random. Every strategy meets every other, and its own twin, in five games of 200 moves. The bars show each strategy's average score per game so far; the arena shows one of the games being played.</p>
-    <div class="row"><button class="go" id="run1980">Run the 1980 tournament</button>
-      <span class="note">The strategies are rebuilt from Axelrod's one-paragraph descriptions of each program, as interpreted by the open-source Axelrod Python library. The descriptions miss some details, so the order isn't exactly Axelrod's: run it a few times and compare with the 1980 ranks in the results.</span></div>
+    <div class="row"><label for="reading" class="note">Readings of the programs</label>
+      <select id="reading"><option value="lib">as in the Axelrod Python library</option><option value="alt">with two alternative versions (closer to 1980)</option></select>
+      <button class="go" id="run1980">Run the 1980 tournament</button><button class="ghost" id="run100">Run it 100 times</button></div>
+    <p class="note" style="max-width:80ch">Only Axelrod's one-paragraph descriptions of the programs survive, so each strategy here is a reconstruction. With the Python library's readings, tit for tat almost never wins: Stein and Rapoport, or Grofman, usually does. Two changes bring the order close to Axelrod's. First, Stein and Rapoport's randomness test looks at the partner's move-to-move transitions, which is arguably what Axelrod's description says. Second, Grofman defects after both players defect, which departs from Axelrod's one-line summary. Even then, tit for tat wins only about half the time: in 1980 the top five were within about 25 points of each other.</p>
+    <div id="many"></div>
   </section>
 
   <section class="pane" id="tbuild" role="tabpanel" hidden>
@@ -343,6 +346,25 @@ const FIRST = [
     desc: 'Cooperates or defects at random, 50:50.',
     make: () => ({ move: h => (h.rng() < 0.5 ? 'C' : 'D') }) },
 ];
+
+/* ---------- alternative readings of two ambiguous descriptions ----------
+   Found by trying plausible readings (Dec 2026); with both, the reconstruction comes closest to Axelrod's 1980 order. */
+function chi2x2(n) { const r = [n[0][0] + n[0][1], n[1][0] + n[1][1]], c = [n[0][0] + n[1][0], n[0][1] + n[1][1]], N = r[0] + r[1];
+  if (!r[0] || !r[1] || !c[0] || !c[1]) return null; let x = 0; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const e = r[i] * c[j] / N; x += (n[i][j] - e) ** 2 / e; } return x; }
+const ALT = {
+  sr: { desc: 'Tit for tat, but cooperates on the first four moves, defects on the last two, and every 15 moves runs a chi-squared test on the partner\u2019s own move-to-move transitions (and checks for strict alternation); if the partner looks random, it defects.',
+    make: () => { let rnd = false; return { move: h => { const r = h.t + 1;
+      if (h.t >= LEN - 2) return 'D'; if (r < 5) return 'C'; if (r < 15) return h.op[h.t - 1];
+      if (r % 15 === 0) { const n = [[0, 0], [0, 0]], ix = m => (m === 'C' ? 0 : 1);
+        for (let t = 1; t < h.t; t++) n[ix(h.op[t - 1])][ix(h.op[t])]++;
+        const x = chi2x2(n); rnd = x === null ? false : x < 3.841;
+        if (/^(CD)+C?$|^(DC)+D?$/.test(h.op.slice(-14).join(''))) rnd = true; }
+      return rnd ? 'D' : h.op[h.t - 1]; } }; } },
+  grof: { desc: 'Cooperates if both players cooperated last round and defects if both defected; if they did different things, cooperates with probability 2/7.',
+    make: () => ({ move: h => { if (h.t === 0) return 'C'; const a = h.my[h.t - 1], b = h.op[h.t - 1];
+      return a === b ? a : (h.rng() < 2 / 7 ? 'C' : 'D'); } }) },
+};
+const FIRST_ALT = FIRST.map(f => (ALT[f.id] ? { ...f, desc: ALT[f.id].desc, make: ALT[f.id].make, alt: true } : f));
 
 /* ---------- strategies built from rules ---------- */
 const COND = {
@@ -708,7 +730,22 @@ function drawSubset() {
 }
 
 /* ---------- tab 1 ---------- */
-$('run1980').onclick = () => runStage({ field: FIRST.slice(), tab: 't1980', title: 'the 1980 tournament' });
+const field1980 = () => ($('reading').value === 'alt' ? FIRST_ALT : FIRST).slice();
+$('run1980').onclick = () => runStage({ field: field1980(), tab: 't1980', title: 'the 1980 tournament' });
+$('run100').onclick = async () => {
+  stopRun(); $('stage').hidden = true; $('results').hidden = true;
+  const field = field1980(), n = field.length, N = 100, wins = new Array(n).fill(0), rankSum = new Array(n).fill(0), scoreSum = new Array(n).fill(0);
+  $('many').innerHTML = '<p class="note">Running 100 tournaments…</p>';
+  for (let k = 0; k < N; k++) { const r = tournament(field, { seed: Math.floor(Math.random() * 1e9) });
+    const ord = r.score.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); ord.forEach(([v, i], p) => { rankSum[i] += p + 1; scoreSum[i] += v; }); wins[ord[0][1]]++;
+    if (k % 10 === 9) { $('many').querySelector('.note').textContent = `Running 100 tournaments… ${k + 1} done`; await new Promise(res => setTimeout(res, 0)); } }
+  const order = [...Array(n).keys()].sort((a, b) => scoreSum[b] - scoreSum[a]);
+  const tft = field.findIndex(f => f.id === 'tft');
+  $('many').innerHTML = `<h3 style="font-size:20px;margin-top:10px">100 tournaments</h3>
+    <p class="plain">Tit for tat won <b>${wins[tft]} of 100</b> and finished, on average, in position ${(rankSum[tft] / N).toFixed(1)}. In 1980 it won.</p>
+    <div class="tablewrap"><table><thead><tr><th>Strategy</th><th class="num">Won</th><th class="num">Average position</th><th class="num">Average points per game</th><th class="num">1980 rank</th></tr></thead>
+    <tbody>${order.map(i => `<tr><td>${esc(field[i].name)}${field[i].alt ? ' <span class="note">(alternative version)</span>' : ''}</td><td class="num">${wins[i]}</td><td class="num">${(rankSum[i] / N).toFixed(1)}</td><td class="num">${(scoreSum[i] / N).toFixed(0)}</td><td class="num">${field[i].rank}</td></tr>`).join('')}</tbody></table></div>`;
+};
 
 /* ---------- tab 2: the builder ---------- */
 let spec = { name: 'My strategy', rules: [{ if: [{ t: 'first' }], then: { t: 'C' } }], otherwise: { t: 'copy' } };
