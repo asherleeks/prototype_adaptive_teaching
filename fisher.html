@@ -50,6 +50,19 @@ footer{color:var(--mute);font-size:14px}
 .carrotbox summary{font-family:Caladea,Cambria,serif;font-style:italic;color:var(--str);cursor:pointer;font-size:16px}
 .carrotbox svg{width:100%;max-width:900px;height:auto;display:block;margin-top:6px}
 .sel{border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
+.backwards{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;border-left:2px solid var(--pur);padding:4px 0 4px 14px;margin:12px 0 10px;max-width:110ch}
+.backwards p{margin:0;flex:1 1 44ch;font-size:16px}
+.howbtn{font:italic 16.5px/1.2 Caladea,Cambria,Georgia,serif;color:#fff;background:var(--pur);border:0;border-radius:2px;padding:9px 16px;min-height:42px;cursor:pointer}
+.howbtn:hover{background:#2c1249}
+dialog.how{border:1px solid var(--line);border-top:4px solid var(--pur);padding:16px clamp(14px,2.4vw,28px) 18px;width:min(1120px,96vw);max-height:92vh;overflow:auto;color:var(--ink);box-shadow:0 8px 30px rgba(11,37,69,.25)}
+dialog.how::backdrop{background:rgba(11,37,69,.45)}
+.howhead{display:flex;align-items:flex-start;gap:14px}.howhead h2{flex:1;font-size:24px}
+.howx{font:28px/1 Caladea,serif;color:var(--mute);background:none;border:0;cursor:pointer;min-width:40px;min-height:40px}
+.howintro{margin:6px 0 10px;max-width:90ch;font-size:16px}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px 28px}
+.howgrid h3{font-size:21px}.howgrid h3 i{font-style:italic}
+.howgrid p{margin:2px 0 4px;font-size:14.5px;color:var(--mute)}
+@media(min-width:960px){.howgrid p{min-height:6.3em}}
 .design{border-left:2px solid var(--pur);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
 .design h3{font-size:19px;font-style:italic;color:var(--pur)}
 .design ol{margin:6px 0 0;padding-left:22px}.design li{margin:6px 0}
@@ -114,9 +127,10 @@ footer{color:var(--mute);font-size:14px}
     </section>
     <section class="panel" style="grid-column:1/-1">
       <h2>Parents and offspring</h2>
-      <p class="sub">Pairs of parents mate at random and each passes on one allele per locus, Mendel-style. Each offspring then gets its own environmental noise. Fisher's split predicts how steep the relationship is.</p>
-      <div class="toggle" role="group" aria-label="Which parent value"><span>Plot offspring against</span>
-        <button data-x="mid" aria-pressed="true">the mid-parent (average of both)</button><button data-x="one" aria-pressed="false">one parent</button>
+      <p class="sub" style="max-width:82ch;font-size:16px;color:var(--ink)">Darwin knew that offspring resembled their parents, and Mendel showed clearly how this worked when traits were controlled by just one locus. Quantitative genetics now lets us break down the mechanics of how offspring resemble their parents. In the following graph, let's imagine that you can measure a quantitative trait in parents and in their offspring. We're going to assume that each trait is set only by the loci above, whose effects simply add up (no dominance or epistasis), plus an environmental effect; that the loci are unlinked; that parents mate at random; that each parent passes on one allele per locus, Mendel-style; and that each offspring grows up in its own environment, unrelated to its parents' (no shared environment or parental effects). The more closely offspring resemble their parents, the greater is the fraction of the variation in the population that comes from additive genetic variance.</p>
+      <div class="backwards"><p>In this case, we know the genetic and environmental components of the phenotypic variance, and so we can predict what the parent–offspring regression would look like. But a lot of the time, we work backwards: we go into a population, measure parents and their offspring, and then calculate the <i>V</i><sub>A</sub>/<i>V</i><sub>P</sub> ratio from the regression.</p>
+        <button type="button" class="howbtn" id="howOpen" aria-haspopup="dialog">Want to see how this works?</button></div>
+      <div class="toggle"><span>Each point is one family: the offspring's value against the mid-parent value (the average of its two parents).</span>
         <span style="margin-left:auto"></span><button id="resample">Draw a new population</button></div>
       <svg id="po" viewBox="0 0 900 340" role="img" aria-label="Scatter of offspring against parents"></svg>
       <p class="note" style="margin:4px 0">With 500 families the fitted slope wanders around the prediction from sample to sample, by about ±0.1 when V<sub>E</sub> is large. Draw a few new populations to see how much.</p>
@@ -196,6 +210,12 @@ footer{color:var(--mute);font-size:14px}
     </ul>
   </section>
 </main>
+<dialog class="how" id="how" aria-labelledby="howT">
+  <div class="howhead"><h2 id="howT">Working backwards: heritability from parents and offspring</h2><button type="button" class="howx" id="howClose" aria-label="Close">×</button></div>
+  <p class="howintro">Three carrot populations with the same total variation in how far the root bends (<i>V</i><sub>P</sub> = 1), but different splits between genes and soil. In each, three families are shown as two parents above and their offspring below; the plot then regresses offspring on mid-parent across 300 families. The slope estimates <i>V</i><sub>A</sub>/<i>V</i><sub>P</sub>.</p>
+  <div class="howgrid" id="howGrid"></div>
+  <p class="note" style="margin:8px 0 0">Smooth curves are genetic; kinks beside a stone are environmental. Bends are drawn twice as strongly here as in the carrots above. The three families in each panel were picked to lie near the fitted line, so the pattern is easy to see; the plot shows all 300, scatter included. Ten additive loci in each population.</p>
+</dialog>
 <footer class="band">Prototype for BIOL 336. Everything runs in this browser; nothing is sent or stored. Drafted with Claude (Anthropic).</footer>
 <div class="tip" id="tip"></div>
 
@@ -213,7 +233,7 @@ function draw(seed){ R=rng(seed);
   for(let i=0;i<AL.length;i++) AL[i]=R()<.5?1:0;   // alleles: 2 per locus per individual
   for(let i=0;i<TR.length;i++) TR[i]=R()<.5?1:0; } // which allele each parent transmits
 let seed=20261210; draw(seed);
-let mode='mid';
+const mode='mid';
 
 function simulate(n,VE){
   const a=Math.sqrt(2/n);               // per-allele effect so that V_A = n * 2pq * a^2 = 1
@@ -225,7 +245,7 @@ function simulate(n,VE){
     const m=2*f, d=2*f+1, om=m*2*MAXL, od=d*2*MAXL, ot=f*2*MAXL; let s=0;
     for(let l=0;l<n;l++){ s+=AL[om+2*l+TR[ot+2*l]] + AL[od+2*l+TR[ot+2*l+1]] - 1; }
     const off=a*s + sd*Z[N+f];
-    fam.push({mid:(P[m]+P[d])/2, one:P[m], off});
+    fam.push({mid:(P[m]+P[d])/2, off});
   }
   return {P,G,fam,a};
 }
@@ -255,10 +275,10 @@ function drawHist(P,VP){
 function drawPO(fam,h2){
   const W=900,H=340,ml=48,mr=14,mt=10,mb=38, pw=W-ml-mr, ph=H-mt-mb, L=[-4.5,4.5];
   const X=v=>ml+(v-L[0])/(L[1]-L[0])*pw, Y=v=>mt+ph-(v-L[0])/(L[1]-L[0])*ph;
-  const xs=fam.map(f=>f[mode]), ys=fam.map(f=>f.off), fit=slope(xs,ys), pred=mode==='mid'?h2:h2/2;
+  const xs=fam.map(f=>f[mode]), ys=fam.map(f=>f.off), fit=slope(xs,ys), pred=h2;
   let s=`<g class="axis"><line x1="${ml}" y1="${mt+ph}" x2="${W-mr}" y2="${mt+ph}"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}"/></g>`;
   for(let t=-4;t<=4;t+=2){ s+=`<text x="${X(t)}" y="${mt+ph+16}" text-anchor="middle">${t}</text><text x="${ml-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`; }
-  s+=`<text x="${ml+pw/2}" y="${H-2}" text-anchor="middle">${mode==='mid'?'mid-parent value':'one parent’s value'}</text>`;
+  s+=`<text x="${ml+pw/2}" y="${H-2}" text-anchor="middle">mid-parent value</text>`;
   s+=`<text x="14" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 14 ${mt+ph/2})">offspring value</text>`;
   const cells=new Map(); fam.forEach((f,i)=>{ const x=f[mode], y=f.off; if(x<L[0]||x>L[1]||y<L[0]||y>L[1]) return; const k=x.toFixed(2)+','+y.toFixed(2); if(!cells.has(k)) cells.set(k,{x,y,i,n:0}); cells.get(k).n++; });
   const stacked=[...cells.values()].some(c=>c.n>1);
@@ -269,7 +289,7 @@ function drawPO(fam,h2){
   s+=line(pred,'#0B2545',true)+line(fit.b,'#B84A00',false);
   s+=`<rect x="${ml+8}" y="${mt+2}" width="150" height="40" fill="#fff" fill-opacity=".85"/><text x="${ml+14}" y="${mt+18}" style="fill:#B84A00;font-size:14px">fitted slope ${f2(fit.b)}</text><text x="${ml+14}" y="${mt+36}" style="fill:#0B2545;font-size:14px">predicted ${f2(pred)}</text>`;
   $('po').innerHTML=s;
-  $('po').querySelectorAll('.pt').forEach(c=>{ const f=fam[+c.dataset.i]; const n=+c.dataset.n; tipOn(c,`${mode==='mid'?'mid-parent':'parent'} ${f2(f[mode])}, offspring <b>${f2(f.off)}</b>${n>1?` (${n} families)`:''}`); });
+  $('po').querySelectorAll('.pt').forEach(c=>{ const f=fam[+c.dataset.i]; const n=+c.dataset.n; tipOn(c,`mid-parent ${f2(f[mode])}, offspring <b>${f2(f.off)}</b>${n>1?` (${n} families)`:''}`); });
   return fit.b;
 }
 
@@ -285,7 +305,6 @@ function update(){
     <p class="eq"><i>V</i><sub>P</sub> = <i>V</i><sub>A</sub> + <i>V</i><sub>E</sub> <span class="num">= ${f2(VA)} + ${f2(VE)} = ${f2(VP)} (simulated: ${f2(vpObs)})</span></p>
     <p class="eq"><i>h</i><sup>2</sup> = <i>V</i><sub>A</sub> / <i>V</i><sub>P</sub> <span class="num">= ${f2(h2)}</span></p>
     <p class="eq">slope of offspring on mid-parent = <i>h</i><sup>2</sup> <span class="num">= ${f2(h2)}</span></p>
-    <p class="eq">slope of offspring on one parent = <i>h</i><sup>2</sup>/2 <span class="num">= ${f2(h2/2)}</span></p>
     <p class="note">Each allele adds or subtracts ${f2(Math.sqrt(2/n)/2)} from the trait. ${n===1&&VE===0?'With one locus and no noise there are only three genotypes, so only three trait values.':''}</p>`;
   updateSel(n,VE,P,h2);
 }
@@ -424,9 +443,46 @@ function drawCornLong(){
 }
 drawFinch(); drawCornOne(); drawCornLong();
 
+/* ---------- pop-up: three heritabilities, in carrots ---------- */
+const HOW=[{h2:1,t:'All genes',d:'All the variation is additive genetic (<i>V</i><sub>A</sub> = 1, <i>V</i><sub>E</sub> = 0). On average, offspring match their mid-parent: slope 1.'},
+  {h2:0,t:'All soil',d:'All the variation is environmental (<i>V</i><sub>A</sub> = 0, <i>V</i><sub>E</sub> = 1). Parents bend only where stones knocked them, and stones are not inherited, so offspring are average whatever their parents look like: slope 0.'},
+  {h2:0.5,t:'Half and half',d:'<i>V</i><sub>A</sub> = <i>V</i><sub>E</sub> = 0.5. Offspring inherit the genetic part of their parents’ bend but not the stones, so on average they keep half of their mid-parent’s deviation: slope 0.5.'}];
+function howFamilies(h2,sd0){
+  const n=10, VA=h2, VE=1-h2, a=Math.sqrt(2*VA/n), r=rng(sd0), g=()=>{ let u=0; while(!u) u=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r()); };
+  const ind=()=>{ const al=[]; let s=0; for(let l=0;l<2*n;l++){ al.push(r()<.5?1:0); } for(let l=0;l<n;l++) s+=al[2*l]+al[2*l+1]-1; const G=a*s; return {al,G,P:G+Math.sqrt(VE)*g()}; };
+  const fams=[];
+  for(let f=0;f<300;f++){ const m=ind(), d=ind(); let s=0; for(let l=0;l<n;l++) s+=m.al[2*l+(r()<.5?1:0)]+d.al[2*l+(r()<.5?1:0)]-1;
+    const G=a*s, o={G,P:G+Math.sqrt(VE)*g()}; fams.push({m,d,o,mid:(m.P+d.P)/2}); }
+  return fams;
+}
+function howPanel(cfg,k){
+  const fams=howFamilies(cfg.h2,9001+k), fit=slope(fams.map(f=>f.mid),fams.map(f=>f.o.P)), stones=cfg.h2<1;
+  // three families near mid-parent −0.9, 0, +0.9 and close to the fitted line
+  const pick=[-0.9,0,0.9].map(t=>{ let best=null,bs=1e9; fams.forEach(f=>{ if(Math.abs(f.mid-t)>0.25) return; const sc=Math.abs(f.o.P-(fit.my+fit.b*(f.mid-fit.mx)))+0.3*Math.abs(f.mid-t)+0.15*Math.abs(f.m.P-f.d.P); if(sc<bs){bs=sc;best=f;} }); return best; });
+  const W=330, cs=0.56, amp=2, C=c=>`<g transform="translate(${c.x},${c.y}) scale(${cs})">${carrotSVG(0,0,amp*c.G,amp*(c.P-c.G),stones)}</g>`;  // bends drawn twice as strong as in the main figure, so they read at this size
+  let s=`<text x="4" y="12" style="fill:#1E2A36;font-size:13px">Parents</text><rect x="0" y="34" width="${W}" height="72" fill="#F4EDE2"/>`;
+  s+=`<text x="4" y="146" style="fill:#1E2A36;font-size:13px">Offspring</text><rect x="0" y="168" width="${W}" height="72" fill="#F4EDE2"/>`;
+  pick.forEach((f,i)=>{ const cx=58+i*107;
+    s+=`<circle cx="${cx}" cy="${15}" r="8" fill="#B84A00"/><text x="${cx}" y="${19}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700">${i+1}</text>`;
+    s+=C({x:cx-25,y:36,G:f.m.G,P:f.m.P})+C({x:cx+25,y:36,G:f.d.G,P:f.d.P});
+    s+=`<text x="${cx}" y="120" text-anchor="middle">mid-parent ${f2(f.mid)}</text><line x1="${cx}" y1="125" x2="${cx}" y2="140" stroke="#5E6B78" stroke-width="1.5" marker-end="url(#howah${k})"/>`;
+    s+=C({x:cx,y:170,G:f.o.G,P:f.o.P})+`<text x="${cx}" y="256" text-anchor="middle">offspring ${f2(f.o.P)}</text>`; });
+  // regression of offspring on mid-parent
+  const ml=40,mt=280,pw=W-ml-8,ph=168,L=[-2.6,2.6], X=v=>ml+(v-L[0])/(L[1]-L[0])*pw, Y=v=>mt+ph-(v-L[0])/(L[1]-L[0])*ph;
+  s+=`<g class="axis"><line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}"/></g>`;
+  for(let t=-2;t<=2;t+=2) s+=`<text x="${X(t)}" y="${mt+ph+14}" text-anchor="middle">${t}</text><text x="${ml-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+  s+=`<text x="${ml+pw/2}" y="${mt+ph+30}" text-anchor="middle">mid-parent value</text><text x="10" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 10 ${mt+ph/2})">offspring value</text>`;
+  fams.forEach(f=>{ const x=f.mid,y=f.o.P; if(x<L[0]||x>L[1]||y<L[0]||y>L[1]) return; s+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.6" fill="#2F6690" fill-opacity=".45"/>`; });
+  s+=`<line x1="${X(L[0])}" y1="${Y(fit.my+fit.b*(L[0]-fit.mx))}" x2="${X(L[1])}" y2="${Y(fit.my+fit.b*(L[1]-fit.mx))}" stroke="#B84A00" stroke-width="2"/>`;
+  pick.forEach((f,i)=>{ s+=`<circle cx="${X(f.mid)}" cy="${Y(f.o.P)}" r="8" fill="#B84A00" stroke="#fff"/><text x="${X(f.mid)}" y="${Y(f.o.P)+4}" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700">${i+1}</text>`; });
+  s+=`<rect x="${ml+4}" y="${mt}" width="128" height="20" fill="#fff" fill-opacity=".85"/><text x="${ml+8}" y="${mt+15}" style="fill:#B84A00;font-size:14px">fitted slope ${f2(fit.b)}</text>`;
+  return `<section><h3><i>h</i><sup>2</sup> = ${cfg.h2}: ${cfg.t}</h3><p>${cfg.d}</p><svg viewBox="0 0 ${W} 484" role="img" aria-label="Carrot families and offspring–mid-parent regression for heritability ${cfg.h2}"><defs><marker id="howah${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5E6B78"/></marker></defs>${s}</svg></section>`;
+}
+$('howOpen').onclick=()=>{ if(!$('howGrid').innerHTML) $('howGrid').innerHTML=HOW.map(howPanel).join(''); $('how').showModal(); };
+$('howClose').onclick=()=>$('how').close();
+$('how').addEventListener('click',e=>{ const b=$('how').getBoundingClientRect(); if(e.target===$('how')&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) $('how').close(); });
 $('resample').onclick=()=>{ draw(++seed); update(); };
 $('loci').oninput=update; $('ve').oninput=update;
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ mode=b.dataset.x; document.querySelectorAll('[data-x]').forEach(x=>x.setAttribute('aria-pressed',x===b)); update(); });
 update();
 </script>
 </body>
