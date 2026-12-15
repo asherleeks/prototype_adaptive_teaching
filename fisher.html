@@ -141,6 +141,7 @@ dialog.how::backdrop{background:rgba(11,37,69,.45)}
   <section class="sel" id="selsec">
     <h2>Response to selection: the breeder's equation</h2>
     <p class="sub" style="max-width:76ch">If only some individuals breed, how much does the next generation change? Selected parents differ from the population mean by the <i>selection differential</i>, <i>S</i>. Their offspring inherit only the genetic part of that advantage, so the <i>response</i>, <i>R</i>, is a fraction of <i>S</i>: R = h<sup>2</sup>S.</p>
+    <p class="sub" style="max-width:76ch"><i>Where does this come from?</i> It is the <a href="#po" style="color:var(--str)">parent–offspring regression above</a>, used to make a prediction: on average, offspring deviate from the population mean by h<sup>2</sup> times their mid-parent's deviation. The selected parents deviate by <i>S</i> on average, so their offspring are expected to deviate by h<sup>2</sup><i>S</i>, and that shift in the mean is the response. This assumes both sexes are selected in the same way, and that the regression is a straight line, so the slope measured across the whole population also holds for the selected parents (true in this additive model).</p>
     <div class="tabs2" role="tablist" aria-label="Examples of response to selection">
       <button role="tab" data-st="selYour" aria-selected="true">Your population</button>
       <button role="tab" data-st="selCorn" aria-selected="false">Illinois corn</button>
