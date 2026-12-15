@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Many genes, one bell curve: Fisher (1918)</title>
+<title>Fisher’s proof of many loci: the birth of quantitative genetics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -57,10 +57,11 @@ footer{color:var(--mute);font-size:14px}
 </head>
 <body>
 <div class="mast">BIOL 336 · Evolution</div>
-<nav class="sitenav" aria-label="Demos"><a href="index.html">Find your sticking points</a><a href="write.html">Write a question</a><a href="fisher.html" aria-current="page">Many genes, one bell curve</a><a href="game.html">Game theory: the Axelrod tournament</a></nav>
+<nav class="sitenav" aria-label="Demos"><a href="index.html">Find your sticking points</a><a href="write.html">Write a question</a><a href="fisher.html" aria-current="page">Fisher's proof of many loci</a><a href="game.html">Game theory: the Axelrod tournament</a></nav>
 <header class="band" style="padding-bottom:0">
-  <h1>Many genes, one bell curve</h1>
-  <p>Mendel's genes come in discrete versions, yet height and weight vary smoothly. In 1918 Fisher showed there is no clash: add up many genes of small effect, add environmental noise, and you get a bell curve. Splitting its variance into genetic and environmental parts then predicts how alike relatives should be.</p>
+  <h1>Fisher's proof of many loci: the birth of quantitative genetics</h1>
+  <p>Following Darwin's work, the 19th century was defined by a debate between two camps. Building on the rediscovered work of Mendel, the Mendelians accepted evolution, but held that most change in nature came from a small number of mutations of large effect. As a result, they argued that directional mutation must be the key driving force behind the design and diversity apparent in the natural world. In contrast, the Biometricians had been pioneering new ways of measuring the natural world. They observed that most variation in nature was continuous, and argued that this supported Darwin's original claim: natural selection operates by small changes accumulating over long periods of time.</p>
+  <p>This debate raged until well into the 20th century. The critical resolution came in 1918, when Fisher built a mathematical model with two critical ingredients: firstly, that a trait is controlled by multiple loci; and secondly, that both genetic and environmental variation contributed to the phenotype. Use this page to explore the logic behind Fisher's proof, and the predictions that it yields about the distributions of traits within populations, and the ways in which those populations will respond to natural selection.</p>
   <div class="controls">
     <div class="ctl"><label for="loci"><b>Number of loci</b><output id="lociO"></output></label>
       <input type="range" id="loci" min="0" max="8" step="1" value="0">
