@@ -46,6 +46,9 @@ svg text{font-family:Carlito,Calibri,sans-serif;font-size:12px;fill:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
 .tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:4px 8px;font-size:13.5px;color:var(--ink);box-shadow:0 1px 4px rgba(11,37,69,.12);display:none;z-index:5}
 footer{color:var(--mute);font-size:14px}
+.carrotbox{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px}
+.carrotbox summary{font-family:Caladea,Cambria,serif;font-style:italic;color:var(--str);cursor:pointer;font-size:16px}
+.carrotbox svg{width:100%;max-width:900px;height:auto;display:block;margin-top:6px}
 .sel{border-top:1px solid var(--line);margin-top:26px;padding-top:14px}
 .design{border-left:2px solid var(--pur);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
 .design h3{font-size:19px;font-style:italic;color:var(--pur)}
@@ -85,7 +88,13 @@ footer{color:var(--mute);font-size:14px}
     <div class="ctl"><label for="ve"><b>Environmental variance, V<sub>E</sub></b><output id="veO"></output></label>
       <input type="range" id="ve" min="0" max="1.5" step="0.05" value="0">
       <p>Random, non-heritable differences, e.g. in nutrition, added to each individual's genetic value.</p></div>
-  </div>
+      <details class="carrotbox">
+      <summary>Need a picture? Show the trait as carrots</summary>
+      <p class="sub" style="max-width:80ch">Imagine the trait is how far a carrot's root bends: to the left is negative, to the right positive. The top row shows twelve carrots from your population as their genes alone would grow them, in perfect soil. The bottom row shows the same carrots as they actually grew: stones in the soil add kinks, and a big enough knock makes the root fork, which growers call <i>forking</i>. The stones are just a picture of the environmental part of the trait; real environmental effects come from many sources.</p>
+      <svg id="carrots" viewBox="0 0 900 400" role="img" aria-label="Twelve carrots grown from their genes alone, and the same carrots with environmental effects"></svg>
+      <p class="note">Keep this open and move the environmental variance slider to watch the bottom row change.</p>
+    </details>
+</div>
 </header>
 
 <main class="band">
@@ -102,11 +111,6 @@ footer{color:var(--mute);font-size:14px}
       <div class="varbar" id="vbar" aria-hidden="true"></div>
       <div class="legend"><span style="--c:var(--head)">additive genetic, V<sub>A</sub></span><span style="--c:var(--env)">environmental, V<sub>E</sub></span></div>
       <div class="eqs" id="eqs"></div>
-    </section>
-    <section class="panel" style="grid-column:1/-1">
-      <h2>What would that look like? Carrots</h2>
-      <p class="sub" style="max-width:80ch">Imagine the trait is how far a carrot's root bends: to the left is negative, to the right positive. The top row shows twelve carrots from your population as their genes alone would grow them, in perfect soil. The bottom row shows the same carrots as they actually grew: stones in the soil add kinks, and a big enough knock makes the root fork, which growers call <i>forking</i>. The stones are just a picture of the environmental part of the trait; real environmental effects come from many sources.</p>
-      <svg id="carrots" viewBox="0 0 900 400" role="img" aria-label="Twelve carrots grown from their genes alone, and the same carrots with environmental effects"></svg>
     </section>
     <section class="panel" style="grid-column:1/-1">
       <h2>Parents and offspring</h2>
